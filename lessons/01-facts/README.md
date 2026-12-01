@@ -20,6 +20,10 @@ the yellow house yet.
 
 ![The families and four houses of Acorn Village](images/acorn-village.webp)
 
+Every name tag in the pictures is the atom the knowledge base uses, so the tag `rosie` is the `rosie`
+in `animal(rosie, rabbit, 70, blue_house)`. Grey tags in italics mark characters who are not in the
+knowledge base, such as the post carrier.
+
 
 ```
     Meadow Lane                          River Road
