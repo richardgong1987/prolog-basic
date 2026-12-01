@@ -1,0 +1,6 @@
+{
+    // New-VSC-Prolog provides highlighting, linting and the debugger.  The older
+    // rebornix.prolog adds a second, competing grammar for the same language.
+    "recommendations": ["amauryrabouan.new-vsc-prolog"],
+    "unwantedRecommendations": ["rebornix.prolog"]
+}

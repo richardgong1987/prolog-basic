@@ -1,0 +1,10 @@
+{
+    // VS Code's built-in Perl support also claims .pl.  A file opened as Perl
+    // does not activate New-VSC-Prolog and does not accept breakpoints.
+    "files.associations": {
+        "*.pl": "prolog",
+        "*.plt": "prolog"
+    },
+    "prolog.dialect": "swi",
+    "prolog.executablePath": "/opt/homebrew/bin/swipl"
+}

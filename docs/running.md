@@ -216,6 +216,51 @@ From the repository root, `make test` checks every lesson's reference solutions 
 The official demo [`official/trace.pl`](../official/trace.pl) is written to be traced. Its comment
 block has three guided exercises. Lesson 06 explains what the tracer is showing you.
 
+### In VS Code (New-VSC-Prolog)
+
+The repository ships a working setup in [`.vscode/`](../.vscode):
+
+| File | Why it is there |
+| --- | --- |
+| `launch.json` | asks for the goal to debug, uses the absolute `swipl` path, preloads the fix below |
+| `settings.json` | opens `.pl` files as Prolog. VS Code's built-in Perl support also claims `.pl`, and a file opened as Perl gets neither the extension nor breakpoints |
+| `swi11_debugger_fix.pl` | makes the extension's debugger pause under SWI-Prolog 11 (without it, a debug run never stops; details in the file) |
+| `extensions.json` | recommends New-VSC-Prolog and flags the older `rebornix.prolog`, whose grammar competes with it |
+
+To debug:
+
+1. Open the `.pl` file that defines the predicate, for example `lessons/08-recursion/lesson.pl`. Check that
+   the status bar says **Prolog**, not Perl.
+2. Click in the gutter to set breakpoints (optional).
+3. Press **F5** and type the goal, for example `ancestor(rosie, coco)`.
+
+The goal must be **one call to a predicate defined in a loaded file**, without the final full stop.
+Conjunctions such as `a, b`, or calls to built-ins, do not work as the starting goal. Wrap them in a
+small rule and debug that rule. Only the first answer is traced.
+
+| VS Code button | Tracer command | Moves to |
+| --- | --- | --- |
+| Step Into (F11) | creep | the next port, entering calls |
+| Step Over (F10) | skip | the end of the current call |
+| Step Out (⇧F11) | up | the end of the calling goal |
+| Continue (F5) | leap | the next breakpoint |
+
+What you will see:
+
+- **Breakpoints belong to a clause.** SWI-Prolog stops when the clause containing the marked line is
+  entered, at its first call. Continue then stops every time that clause is entered again.
+- **Exit ports are hidden** to keep stepping short. The Variables pane shows the bindings.
+- `No clause matches parent(benny,_), so this call will fail`, followed by
+  `Start debugging from the file where … locates`: the call is about to fail. That is normal
+  backtracking, not a setup problem.
+
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| `Start debugging from the file where 'start' locates` | the goal `start` does not exist (the extension's default) | type a real goal when F5 asks |
+| the debugger runs to the end without stopping | the fix file is not preloaded | keep `runtimeArgs` from `launch.json` |
+| clicking the gutter sets no breakpoint | the file is open as Perl | `settings.json` above, or click the language name in the status bar and choose Prolog |
+| `spawn … swipl ENOENT` | wrong `runtimeExecutable` | run `which swipl` and use that path |
+
 ## 8. Running the SQL side
 
 Every Prolog idea in the course has a SQL twin, so you can compare answers. The village database is
