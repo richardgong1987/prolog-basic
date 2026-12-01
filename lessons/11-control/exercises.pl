@@ -8,6 +8,9 @@
     predicates of your own.  A warning "Test succeeded with choicepoint"
     means your predicate should be deterministic but left a choice point.
     Stuck?  Compare with solutions.pl -- after a real attempt.
+
+    Story illustration: [README.md#story-illustration](README.md#story-illustration).
+    Exercise illustration: [README.md#exercise-illustration](README.md#exercise-illustration).
 */
 
 :- ensure_loaded('../../village/village').

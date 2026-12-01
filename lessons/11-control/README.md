@@ -21,6 +21,12 @@ And if somebody asks for the age of an animal that does not exist, a polite sile
 helpful than a clear error: *“there is no animal called zed”*.
 
 This lesson is about **control**: choosing, stopping early, and complaining properly.
+
+<a id="story-illustration"></a>
+
+### Visitors meet the ticket seller at the village fair
+
+![Visitors meet the ticket seller at the village fair](images/village-fair-tickets.webp)
 The rules are in [`lesson.pl`](lesson.pl):
 
 ```console
@@ -390,6 +396,12 @@ You can throw *any* term, e.g. `throw(oops)`, but stick to `error(Formal, _)`. T
 ---
 
 ## Exercises
+
+<a id="exercise-illustration"></a>
+
+### Exercise illustration: Teddy shares cookies
+
+![Teddy shares cookies among friends without showing a finished distribution](images/teddy-shares-cookies.webp)
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 

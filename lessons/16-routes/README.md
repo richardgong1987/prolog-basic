@@ -37,6 +37,12 @@ tiny **island** in the river. It is on the map, but no lane goes there, and nobo
     island   (no lanes at all)
 ```
 
+
+<a id="story-illustration"></a>
+
+### Benny studies the route across the village to Teddy
+
+![Benny studies the route across the village to Teddy](images/walking-routes-map.webp)
 Benny's questions: *Can I get to Teddy's house? Which ways are there? Which way is quickest?*
 
 ```console

@@ -6,6 +6,8 @@
 
     lesson.pl is loaded too, so capitalised/2 and pretty_place/2 are ready
     to use.  Stuck?  Compare with solutions.pl -- after a real attempt.
+
+    Story illustration: [README.md#story-illustration](README.md#story-illustration).
 */
 
 :- ensure_loaded('../../village/village').

@@ -18,6 +18,12 @@ But a knowledge base only stores what **is** true. There is no fact that says �
 So how can Prolog answer a question about something that was never written down? The same way SQL
 does: it looks, finds nothing, and treats “nothing found” as the answer.
 
+
+<a id="story-illustration"></a>
+
+### The empty yellow cottage and what nobody has chosen
+
+![The empty yellow cottage and what nobody has chosen](images/what-is-missing-in-the-village.webp)
 The rules of this lesson are in [`lesson.pl`](lesson.pl), and the SQL twins are in
 [`queries.sql`](queries.sql).
 

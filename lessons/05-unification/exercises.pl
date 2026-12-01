@@ -8,6 +8,8 @@
         swipl -g run_tests -t halt lessons/05-unification/exercises.pl
 
     Stuck?  Compare with solutions.pl -- after a real attempt.
+
+    Story illustration: [README.md#story-illustration](README.md#story-illustration).
 */
 
 :- ensure_loaded('../../village/village').

@@ -15,6 +15,12 @@ needs one that says *“Rosie the rabbit (70)”*. Mr. Owl will pin a list of ev
 noticeboard, with the columns lined up neatly. Benny wants to know which names have a letter *b* in
 them, because he thinks *b* names are the best.
 
+
+<a id="story-illustration"></a>
+
+### Rosie makes name tags while Mr. Owl fills the noticeboard
+
+![Rosie makes name tags while Mr. Owl fills the noticeboard](images/fair-name-tags-noticeboard.webp)
 Everything in this lesson is about **text**: building it, taking it apart, and printing it.
 The rules are in [`lesson.pl`](lesson.pl). Load them with:
 

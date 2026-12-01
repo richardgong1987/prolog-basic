@@ -8,6 +8,8 @@
     my_length, my_sum, my_member, my_last, sum_acc, shopping_list.
 
     Stuck?  Compare with solutions.pl -- after a real attempt.
+
+    Story illustration: [README.md#story-illustration](README.md#story-illustration).
 */
 
 :- ensure_loaded('../../village/village').

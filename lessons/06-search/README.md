@@ -19,6 +19,12 @@ That *“go back and try the next one”* is **backtracking**, and it is the who
 database hides how it finds rows: the optimizer picks a plan and you never see it. Prolog shows you
 everything, and **the plan is the order in which you wrote your code**.
 
+
+<a id="story-illustration"></a>
+
+### Teddy checks the bears for an apple-loving friend
+
+![Teddy checks the bears for an apple-loving friend](images/teddy-searches-for-a-snack.webp)
 Load the lesson's rules (they also load the village):
 
 ```console

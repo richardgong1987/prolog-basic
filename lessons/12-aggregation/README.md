@@ -20,6 +20,12 @@ crowded?*
 A report needs all the answers **at once**: gathered into a list, counted, added up, grouped. In SQL,
 aggregate functions and `GROUP BY` do this. In Prolog, a handful of built-in predicates do.
 
+
+<a id="story-illustration"></a>
+
+### Grandma Rosie prepares a census of the four cottages
+
+![Grandma Rosie prepares a census of the four cottages](images/village-census-report.webp)
 The rules are in [`lesson.pl`](lesson.pl), and the SQL twins are in [`queries.sql`](queries.sql).
 
 ```console

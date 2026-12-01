@@ -27,6 +27,12 @@ five things:
 
 Who sat where, and who brought what? Try it on paper first. Then let Prolog do it.
 
+
+<a id="story-illustration"></a>
+
+### The four-seat picnic puzzle before anyone sits down
+
+![The four-seat picnic puzzle before anyone sits down](images/picnic-logic-puzzle.webp)
 ```console
 $ swipl lessons/15-puzzle/lesson.pl
 ```
@@ -349,6 +355,12 @@ is one pattern.
 ---
 
 ## Exercises
+
+<a id="exercise-illustration"></a>
+
+### Exercise illustration: A new village race
+
+![Benny, Coco and Teddy line up together before their race begins](images/village-friends-race.webp)
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 

@@ -27,6 +27,12 @@ chalk_drawing(coco,  triangle(4, 3)).
 chalk_drawing(teddy, square(2)).
 ```
 
+
+<a id="story-illustration"></a>
+
+### Letters at the post office and shapes on the pavement
+
+![Letters at the post office and shapes on the pavement](images/letters-and-chalk-shapes.webp)
 Finding *“all December letters”* needs Prolog to look **inside** the date. The tool that does this,
 **unification**, is the engine under everything you've done so far. This lesson opens it up.
 

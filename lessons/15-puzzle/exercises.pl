@@ -7,6 +7,9 @@
     lesson.pl is loaded too: solve/1, picnic_candidate/1, clue1/1 ... clue5/1
     and hand_out_snacks/2 are ready to use.
     Stuck?  Compare with solutions.pl -- after a real attempt.
+
+    Story illustration: [README.md#story-illustration](README.md#story-illustration).
+    Exercise illustration: [README.md#exercise-illustration](README.md#exercise-illustration).
 */
 
 :- ensure_loaded('../../village/village').

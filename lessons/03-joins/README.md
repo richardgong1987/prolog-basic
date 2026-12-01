@@ -14,6 +14,12 @@ each animal lives in, but the postman needs the **street**, and streets live in 
 `house/2`. In SQL she would write a `JOIN`. In Prolog she writes the two questions side by side and
 lets one variable connect them.
 
+
+<a id="story-illustration"></a>
+
+### The post carrier matches each home to its street
+
+![The post carrier matches each home to its street](images/postcard-delivery.webp)
 All examples use only the village:
 
 ```console

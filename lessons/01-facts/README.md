@@ -14,7 +14,12 @@ of bears live there. Grandma Rosie Rabbit is 70. Her son Tom lives in the red ho
 children, Benny and Bella. Papa Bruno Bear lives in the green house with his son Teddy. Nobody lives in
 the yellow house yet.
 
+<a id="story-illustration"></a>
+
+### The families and four houses of Acorn Village
+
 ![The families and four houses of Acorn Village](images/acorn-village.webp)
+
 
 ```
     Meadow Lane                          River Road
@@ -305,6 +310,12 @@ problem because rows live inside their table. In Prolog, the file *is* the table
 ---
 
 ## Exercises
+
+<a id="exercise-illustration"></a>
+
+### Exercise illustration: Toys, trees and Coco's friends
+
+![Benny, Bella, Teddy and Coco with their toys, the village trees and Mr. Owl](images/toys-trees-and-friends.webp)
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 

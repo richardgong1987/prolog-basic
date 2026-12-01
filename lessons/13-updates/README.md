@@ -20,6 +20,13 @@ Up to now the knowledge base was fixed: you loaded `village.pl` and only asked q
 lesson changes the story **while the program runs**, the way `INSERT`, `UPDATE` and `DELETE` change a
 MySQL database.
 
+
+<a id="story-illustration"></a>
+
+### Daisy arrives and the bears celebrate at the green cottage
+
+![Daisy arrives and the bears celebrate at the green cottage](images/village-changes.webp)
+
 The rules are in [`lesson.pl`](lesson.pl), and the SQL twins are in [`queries.sql`](queries.sql). The
 examples below are **one continuous session**: each change stays until you quit. Restart `swipl` to
 get the original village back.

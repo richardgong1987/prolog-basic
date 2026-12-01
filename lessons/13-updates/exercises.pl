@@ -9,6 +9,8 @@
     never really changed.  You may use the rules in lesson.pl and add
     helper predicates of your own.  Stuck?  Compare with solutions.pl --
     after a real attempt.
+
+    Story illustration: [README.md#story-illustration](README.md#story-illustration).
 */
 
 :- ensure_loaded('../../village/village').

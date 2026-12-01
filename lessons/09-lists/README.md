@@ -16,6 +16,12 @@ It is market day in Acorn Village. Benny writes his shopping list on a piece of 
 *carrot, apple, carrot*. Teddy's list is *honey, honey, apple, honey* (he is a bear). Tom's list is
 empty, because Tom forgot to eat again.
 
+
+<a id="story-illustration"></a>
+
+### Three market-day shopping lists
+
+![Three market-day shopping lists](images/market-shopping-lists.webp)
 A shopping list is not a table. It is **one value** with an order, that can contain the same thing
 twice and that you carry around as a whole. SQL has no comfortable home for that (a list in one cell
 breaks first normal form). Prolog has one built in: the **list**.

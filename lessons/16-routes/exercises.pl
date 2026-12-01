@@ -7,6 +7,8 @@
     lesson.pl is loaded too: place/1, lane/3, connected/3, reachable/2,
     route/4 and distance/3 are ready to use.
     Stuck?  Compare with solutions.pl -- after a real attempt.
+
+    Story illustration: [README.md#story-illustration](README.md#story-illustration).
 */
 
 :- ensure_loaded('../../village/village').

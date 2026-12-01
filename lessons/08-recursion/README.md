@@ -19,6 +19,12 @@ time you use the definition you move one generation up, and the family tree does
 Defining something in terms of a smaller version of itself is **recursion**. Prolog has no loops,
 so recursion is how it repeats things.
 
+
+<a id="story-illustration"></a>
+
+### Coco follows her family story and a secret goes around
+
+![Coco follows her family story and a secret goes around](images/coco-family-and-gossip.webp)
 ```console
 $ swipl lessons/08-recursion/lesson.pl
 ```

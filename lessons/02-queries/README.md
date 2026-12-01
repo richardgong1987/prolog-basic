@@ -26,6 +26,12 @@ photo(teddy, teddy).      % so did Teddy
 photo(lily,  coco).
 ```
 
+
+<a id="story-illustration"></a>
+
+### The picnic camera and five photographs
+
+![The picnic camera and five photographs](images/picnic-photographs.webp)
 Start Prolog with this lesson loaded (it loads the whole village too):
 
 ```console

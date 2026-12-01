@@ -9,6 +9,9 @@
         swipl -g run_tests -t halt lessons/04-rules/exercises.pl
 
     Stuck?  Compare with solutions.pl -- after a real attempt.
+
+    Story illustration: [README.md#story-illustration](README.md#story-illustration).
+    Exercise illustration: [README.md#exercise-illustration](README.md#exercise-illustration).
 */
 
 :- ensure_loaded('../../village/village').

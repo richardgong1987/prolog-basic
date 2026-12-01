@@ -187,6 +187,12 @@ Once `sibling/2` exists, new rules can use it without repeating the join (exerci
 Teddy throws an apple party. He invites his neighbours on River Road **and** everyone who likes
 apples. Two clauses with the same head mean *either one is enough*:
 
+
+<a id="story-illustration"></a>
+
+### Teddy's apple party
+
+![Teddy's apple party](images/apple-party.webp)
 ```prolog
 apple_party_guest(Name) :-
     lives_on(Name, river_road).
@@ -381,6 +387,12 @@ The SQL for this lesson is in [`queries.sql`](queries.sql).
 ---
 
 ## Exercises
+
+<a id="exercise-illustration"></a>
+
+### Exercise illustration: Benny's birthday party
+
+![Benny hosts his birthday party for Grandma Rosie, Bella, Coco and Teddy](images/bennys-birthday-party.webp)
 
 Now you write real rules. Open [`exercises.pl`](exercises.pl) (it loads `lesson.pl`, so you can use
 `sibling/2`, `lives_on/2` and the others), replace each `TODO`, then check your work:
