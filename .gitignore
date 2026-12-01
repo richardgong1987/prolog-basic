@@ -20,3 +20,6 @@ logtalk_doclet_logs/
 *.po
 .idea
 
+
+# SQLite databases created while following docs/running.md
+*.db
