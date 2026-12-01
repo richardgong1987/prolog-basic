@@ -14,6 +14,8 @@ of bears live there. Grandma Rosie Rabbit is 70. Her son Tom lives in the red ho
 children, Benny and Bella. Papa Bruno Bear lives in the green house with his son Teddy. Nobody lives in
 the yellow house yet.
 
+![The families and four houses of Acorn Village](images/acorn-village.webp)
+
 ```
     Meadow Lane                          River Road
     +-----------+  +-----------+         +-----------+  +------------+
