@@ -371,6 +371,12 @@ $ swipl official/trace.pl
 
 ## Exercises
 
+### The bridge is being repainted
+
+Benny unfolds his map beside the wet paint. In exercise 16.2, trace a walk that avoids the bridge. Which lanes are still available to him?
+
+![Benny checks his map beside the freshly painted stone bridge](images/bridge-repainting.webp)
+
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 
 ```console

@@ -35,6 +35,7 @@ walk_time(_Route, _Minutes) :- fail.                    % TODO
 
 /*  Exercise 16.2 ★★  route_avoiding(+From, +To, +Avoid, -Route)
 
+    See README.md#the-bridge-is-being-repainted for the illustrated scene.
     The bridge is being repainted.  Route is a route from From to To that
     does not pass through Avoid.
 
