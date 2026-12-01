@@ -15,6 +15,14 @@ The Acorn Village post office records every letter: who sent it, who received it
 A date has three parts, so the clerk writes it as **one value with three parts**: `date(2026, 12, 1)`.
 The children have also drawn shapes on the pavement in chalk: a square with side 3, a rectangle 2 by 5.
 
+<a id="story-illustration"></a>
+
+### Letters at the post office and shapes on the pavement
+
+At the counter, the clerk can read the year, month and day on a letter. Outside, Bella’s square needs one side length and Benny’s rectangle needs two. Which parts would you keep together when recording each object?
+
+![Letters at the post office and shapes on the pavement](images/letters-and-chalk-shapes.webp)
+
 ```prolog
 letter(rosie, coco,  date(2026, 12, 1)).
 letter(teddy, benny, date(2026, 11, 28)).
@@ -28,11 +36,6 @@ chalk_drawing(teddy, square(2)).
 ```
 
 
-<a id="story-illustration"></a>
-
-### Letters at the post office and shapes on the pavement
-
-![Letters at the post office and shapes on the pavement](images/letters-and-chalk-shapes.webp)
 Finding *“all December letters”* needs Prolog to look **inside** the date. The tool that does this,
 **unification**, is the engine under everything you've done so far. This lesson opens it up.
 

@@ -25,6 +25,7 @@ everything, and **the plan is the order in which you wrote your code**.
 ### Teddy checks the bears for an apple-loving friend
 
 ![Teddy checks the bears for an apple-loving friend](images/teddy-searches-for-a-snack.webp)
+
 Load the lesson's rules (they also load the village):
 
 ```console
@@ -376,6 +377,14 @@ recursion*), and how `:- table` fixes it.
 ---
 
 ## Exercises
+
+<a id="exercise-6-2"></a>
+
+### The bedtime story
+
+The children gather for the first reading. The grown-ups will have their turn afterwards. In exercise 6.2, imagine calling the listeners one by one. What determines the order within each group?
+
+![Grandma Rosie opens her book for Benny, Bella, Coco and Teddy](images/bedtime.webp)
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 

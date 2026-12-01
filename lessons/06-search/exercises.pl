@@ -30,6 +30,8 @@ carrot_order(_Names) :- fail.     % TODO: replace this line with one fact
 
 /*  Exercise 6.2 ★★  story_order(?Name)
 
+    Illustration: [README.md#exercise-6-2](README.md#exercise-6-2).
+
     At bedtime the story is read to the children first.  Write a rule
     whose answers are every animal, children (younger than 12) first,
     then grown-ups (12 or older); within each group, in the order of the

@@ -75,6 +75,8 @@ cousin(_Name, _Cousin) :- fail.             % TODO
 
 /*  Exercise 3.6 ★★★  street_neighbour(?Name, ?Other)
 
+    Illustration: [README.md#exercise-3-6](README.md#exercise-3-6).
+
     Two animals who live on the same street but in different houses.
     Both orders count.
 */

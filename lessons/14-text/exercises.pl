@@ -69,6 +69,8 @@ address(_Name, _Address) :- fail.              % TODO
 
 /*  Exercise 14.5 ★★  csv_animal(+Line, -Animal)
 
+    Illustration: [README.md#exercise-14-5](README.md#exercise-14-5).
+
     A new animal registers for the fair by handing in one CSV line, as a
     string.  Turn it into an animal/4 term -- the Age must be a number, the
     rest atoms.  Spaces around the commas must not matter.

@@ -26,6 +26,7 @@ aggregate functions and `GROUP BY` do this. In Prolog, a handful of built-in pre
 ### Grandma Rosie prepares a census of the four cottages
 
 ![Grandma Rosie prepares a census of the four cottages](images/village-census-report.webp)
+
 The rules are in [`lesson.pl`](lesson.pl), and the SQL twins are in [`queries.sql`](queries.sql).
 
 ```console
@@ -433,6 +434,14 @@ value.
 ---
 
 ## Exercises
+
+<a id="exercise-12-2"></a>
+
+### Counting fans of each food
+
+Rosie sets out every food before counting its fans. In exercise 12.2, what should she enter if she reaches the end of the village list without finding a single fan for a food?
+
+![Five foods laid out beside the blank census book](images/tally.webp)
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 

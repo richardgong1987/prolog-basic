@@ -315,7 +315,10 @@ problem because rows live inside their table. In Prolog, the file *is* the table
 
 ### Exercise illustration: Toys, trees and Coco's friends
 
+Benny brings his kite, Bella brings her doll and ball, Teddy brings his drum, and Coco brings her own ball. Mr. Owl is one of the friends on Coco’s list. Look for the old oak, the tall pine and the little apple tree behind them.
+
 ![Benny, Bella, Teddy and Coco with their toys, the village trees and Mr. Owl](images/toys-trees-and-friends.webp)
+
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 
@@ -333,5 +336,13 @@ Every exercise has tests. A test that fails names the exercise. Stuck? Compare w
 | 1.3 | ★★ | Fix Coco's homework: four broken facts, four different mistakes. |
 | 1.4 | ★★ | Two predicates with one name: `weather/1` and `weather/2`. |
 | 1.5 | ★★★ | A nullable SQL column without NULL: model “unknown” the Prolog way. |
+
+<a id="exercise-1-4"></a>
+
+### Three days on Meadow Lane
+
+On Monday, rain fell on the cottage. On Tuesday, wind blew the leaves across the lane. Today the sun is out. Which observations need a day as well as a description of the weather?
+
+![One cottage in Monday’s rain, Tuesday’s wind and today’s sunshine](images/weather.webp)
 
 **Next:** [Lesson 02 — Asking questions (≈ `SELECT … WHERE`)](../02-queries/README.md)

@@ -33,6 +33,7 @@ Who sat where, and who brought what? Try it on paper first. Then let Prolog do i
 ### The four-seat picnic puzzle before anyone sits down
 
 ![The four-seat picnic puzzle before anyone sits down](images/picnic-logic-puzzle.webp)
+
 ```console
 $ swipl lessons/15-puzzle/lesson.pl
 ```
@@ -360,7 +361,10 @@ is one pattern.
 
 ### Exercise illustration: A new village race
 
+Benny, Coco and Teddy gather at the starting line. The picture catches them before the race. Use the three clues in exercise 15.5 to reconstruct the finish.
+
 ![Benny, Coco and Teddy line up together before their race begins](images/village-friends-race.webp)
+
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 

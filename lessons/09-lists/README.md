@@ -22,6 +22,7 @@ empty, because Tom forgot to eat again.
 ### Three market-day shopping lists
 
 ![Three market-day shopping lists](images/market-shopping-lists.webp)
+
 A shopping list is not a table. It is **one value** with an order, that can contain the same thing
 twice and that you carry around as a whole. SQL has no comfortable home for that (a list in one cell
 breaks first normal form). Prolog has one built in: the **list**.
@@ -388,6 +389,14 @@ Lesson 12 covers this family (`findall`, `bagof`, `setof`, `aggregate_all`) and 
 ---
 
 ## Exercises
+
+<a id="exercise-9-4"></a>
+
+### Choosing food by colour
+
+Read the four foods on the counter from left to right. In exercise 9.4, move only the foods of the requested colour into the basket, keeping their order.
+
+![A carrot, an apple, a honey jar and a strawberry wait beside an empty basket](images/sorting.webp)
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 

@@ -21,6 +21,7 @@ them, because he thinks *b* names are the best.
 ### Rosie makes name tags while Mr. Owl fills the noticeboard
 
 ![Rosie makes name tags while Mr. Owl fills the noticeboard](images/fair-name-tags-noticeboard.webp)
+
 Everything in this lesson is about **text**: building it, taking it apart, and printing it.
 The rules are in [`lesson.pl`](lesson.pl). Load them with:
 
@@ -435,6 +436,14 @@ predicate like `print_village/0`.
 ---
 
 ## Exercises
+
+<a id="exercise-14-5"></a>
+
+### Registering Daisy at the fair
+
+Daisy arrives at the registration desk. Her slip reads `daisy, rabbit, 0, blue_house`. Which field will the clerk need to read as a number?
+
+![A registration slip changes hands beside baby Daisy’s pram](images/registration.webp)
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 

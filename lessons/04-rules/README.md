@@ -193,6 +193,7 @@ apples. Two clauses with the same head mean *either one is enough*:
 ### Teddy's apple party
 
 ![Teddy's apple party](images/apple-party.webp)
+
 ```prolog
 apple_party_guest(Name) :-
     lives_on(Name, river_road).
@@ -390,9 +391,20 @@ The SQL for this lesson is in [`queries.sql`](queries.sql).
 
 <a id="exercise-illustration"></a>
 
-### Exercise illustration: Benny's birthday party
+<a id="exercise-4-4"></a>
+
+### Writing the invitations
+
+Benny has two reasons to send an invitation. Grandma Rosie gets one by name. The other invitations are for children under twelve, except for the host himself. Who should be on his list?
+
+![Benny works on his birthday invitations before addressing the envelopes](images/invitations.webp)
+
+<details>
+<summary>After exercise 4.4, visit the party and check your guest list</summary>
 
 ![Benny hosts his birthday party for Grandma Rosie, Bella, Coco and Teddy](images/bennys-birthday-party.webp)
+
+</details>
 
 Now you write real rules. Open [`exercises.pl`](exercises.pl) (it loads `lesson.pl`, so you can use
 `sibling/2`, `lives_on/2` and the others), replace each `TODO`, then check your work:

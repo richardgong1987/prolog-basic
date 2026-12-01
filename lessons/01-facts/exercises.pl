@@ -55,6 +55,8 @@ friend(_Animal, _Friend) :- fail.  % TODO: replace this line with four facts
 
 /*  Exercise 1.4 ★★  weather/1 and weather/2
 
+    Illustration: [README.md#exercise-1-4](README.md#exercise-1-4).
+
     Write two different predicates that share the name weather:
 
       - weather/1 says what the weather is today:  it is sunny.

@@ -50,6 +50,8 @@ aunt_or_uncle(_Who, _Child) :- fail.           % TODO
 
 /*  Exercise 4.4 ★★  party_guest(?Name)
 
+    Illustration: [README.md#exercise-4-4](README.md#exercise-4-4).
+
     Benny's birthday party.  He invites Grandma Rosie by name, and every
     child (younger than 12) except himself.  Write it as one fact plus
     one rule.

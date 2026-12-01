@@ -23,7 +23,10 @@ does: it looks, finds nothing, and treats “nothing found” as the answer.
 
 ### The empty yellow cottage and what nobody has chosen
 
+The yellow cottage has an address even while it has no residents. Broccoli has a colour even while it has no fans. What would Rosie have to look through to check each claim?
+
 ![The empty yellow cottage and what nobody has chosen](images/what-is-missing-in-the-village.webp)
+
 The rules of this lesson are in [`lesson.pl`](lesson.pl), and the SQL twins are in
 [`queries.sql`](queries.sql).
 

@@ -20,6 +20,7 @@ lets one variable connect them.
 ### The post carrier matches each home to its street
 
 ![The post carrier matches each home to its street](images/postcard-delivery.webp)
+
 All examples use only the village:
 
 ```console
@@ -402,6 +403,14 @@ The SQL for this lesson is in [`queries.sql`](queries.sql).
 ---
 
 ## Exercises
+
+<a id="exercise-3-6"></a>
+
+### Across the garden fence
+
+Tom and Benny wave from the red house. Rosie waves back from the blue house. For exercises 3.3 and 3.6, look at what each pair shares. Which question needs the house, and which also needs the street?
+
+![Tom and Benny greet Rosie across two gardens on Meadow Lane](images/neighbours.webp)
 
 As in lesson 02, write each query in the body of the rule, in place of `fail`.
 

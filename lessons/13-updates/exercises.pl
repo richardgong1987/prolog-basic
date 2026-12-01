@@ -41,6 +41,8 @@ start_liking(_Name, _Food) :- fail.    % TODO
 
 /*  Exercise 13.3 ★★  move_house(+Name, +House) is det
 
+    Illustration: [README.md#exercise-13-3](README.md#exercise-13-3).
+
     Name moves to House:
 
         UPDATE animals SET house = House WHERE name = Name;

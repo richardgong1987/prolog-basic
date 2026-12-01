@@ -18,6 +18,14 @@ the blanks for her.
 There is one new little table for this lesson. On picnic day everybody borrowed Rosie's camera, and
 the village wrote down who took a picture of whom. It lives in [`lesson.pl`](lesson.pl):
 
+<a id="story-illustration"></a>
+
+### The picnic camera and five photographs
+
+Grandma’s camera changes paws during the picnic. For each photograph, ask two questions in order: who was holding the camera, and who appeared in the picture? Sometimes the same animal did both.
+
+![The picnic camera and five photographs](images/picnic-photographs.webp)
+
 ```prolog
 photo(benny, teddy).      % Benny took a photo of Teddy
 photo(coco,  coco).       % Coco took a selfie
@@ -27,11 +35,6 @@ photo(lily,  coco).
 ```
 
 
-<a id="story-illustration"></a>
-
-### The picnic camera and five photographs
-
-![The picnic camera and five photographs](images/picnic-photographs.webp)
 Start Prolog with this lesson loaded (it loads the whole village too):
 
 ```console

@@ -19,6 +19,12 @@ the village. Little lanes run between the houses, the well, the bakery, the pond
 Every lane can be walked both ways, and Benny knows how many minutes each one takes. There is also a
 tiny **island** in the river. It is on the map, but no lane goes there, and nobody owns a boat.
 
+<a id="story-illustration"></a>
+
+### Benny studies the route across the village to Teddy
+
+![Benny studies the route across the village to Teddy](images/walking-routes-map.webp)
+
 ```
     red_house ---2--- blue_house
         |                 |
@@ -38,11 +44,6 @@ tiny **island** in the river. It is on the map, but no lane goes there, and nobo
 ```
 
 
-<a id="story-illustration"></a>
-
-### Benny studies the route across the village to Teddy
-
-![Benny studies the route across the village to Teddy](images/walking-routes-map.webp)
 Benny's questions: *Can I get to Teddy's house? Which ways are there? Which way is quickest?*
 
 ```console

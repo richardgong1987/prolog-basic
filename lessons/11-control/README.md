@@ -27,6 +27,7 @@ This lesson is about **control**: choosing, stopping early, and complaining prop
 ### Visitors meet the ticket seller at the village fair
 
 ![Visitors meet the ticket seller at the village fair](images/village-fair-tickets.webp)
+
 The rules are in [`lesson.pl`](lesson.pl):
 
 ```console
@@ -401,7 +402,10 @@ You can throw *any* term, e.g. `throw(oops)`, but stick to `error(Formal, _)`. T
 
 ### Exercise illustration: Teddy shares cookies
 
+Teddy has cookies to share. Every friend should receive the same number, and Teddy keeps any that are left. The exercise asks what happens when there are no friends to share with, too.
+
 ![Teddy shares cookies among friends without showing a finished distribution](images/teddy-shares-cookies.webp)
+
 
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 

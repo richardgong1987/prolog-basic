@@ -55,6 +55,8 @@ my_reverse(_List, _Reversed) :- fail.             % TODO
 
 /*  Exercise 9.4 ★★  foods_of_colour(+Foods, +Colour, ?Matching)
 
+    Illustration: [README.md#exercise-9-4](README.md#exercise-9-4).
+
     Matching keeps, in order, the foods in Foods whose colour (from
     food/2 in the village) is Colour.  include/3 and a  [F]>>...  lambda
     make this one line.

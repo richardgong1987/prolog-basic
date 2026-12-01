@@ -350,6 +350,14 @@ the next. Use arguments for that, as in every other lesson.
 
 ## Exercises
 
+<a id="exercise-13-3"></a>
+
+### A move to the yellow house
+
+Imagine Tom carrying his belongings from the red house to the yellow one. When he arrives, what should a fresh census say about his address, his age and the number of animals in the village?
+
+![Tom brings his moving box to the yellow cottage on River Road](images/moving.webp)
+
 Open [`exercises.pl`](exercises.pl), replace each `TODO`, then check your work:
 
 ```console

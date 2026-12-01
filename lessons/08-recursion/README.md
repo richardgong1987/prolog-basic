@@ -24,7 +24,10 @@ so recursion is how it repeats things.
 
 ### Coco follows her family story and a secret goes around
 
+Coco can follow two kinds of connection here. In the family album, she goes from herself to her mum Lily, then to Grandma Rosie. Later, in the gossip example, a secret can travel back to an animal who has already heard it.
+
 ![Coco follows her family story and a secret goes around](images/coco-family-and-gossip.webp)
+
 ```console
 $ swipl lessons/08-recursion/lesson.pl
 ```

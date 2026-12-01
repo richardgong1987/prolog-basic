@@ -29,6 +29,8 @@ rabbit_names(_Names) :- fail.      % TODO
 
 /*  Exercise 12.2 ★  food_fan_count(?Food, ?Count)
 
+    Illustration: [README.md#exercise-12-2](README.md#exercise-12-2).
+
     How many animals like each food.  Every food must appear, broccoli
     with 0.
 

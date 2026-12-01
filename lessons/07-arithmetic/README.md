@@ -19,7 +19,10 @@ Coco? How many years until Grandma turns 100? How much older is Papa Bruno than 
 
 ### Grandma Rosie shares coins on her birthday
 
+Grandma takes out her coins. In exercise 7.3, imagine giving one coin to each child in turn. When would another complete round be impossible?
+
 ![Grandma Rosie shares coins on her birthday](images/rosies-birthday-arithmetic.webp)
+
 So far every answer came from looking things up. Now Prolog has to **compute**. That needs one
 new idea, and it surprises everybody at first: in Prolog, `1 + 2` is *not* `3`. It is a little tree
 that *describes* a sum. You have to ask for the sum to be worked out.
