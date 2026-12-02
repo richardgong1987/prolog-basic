@@ -4,12 +4,13 @@ SWIPL ?= swipl
 SOLUTIONS := $(sort $(wildcard lessons/*/solutions.pl))
 SQL_FILES := $(sort $(wildcard lessons/*/queries.sql))
 
-.PHONY: help test check sql
+.PHONY: help test check sql book
 
 help:
 	@echo "make test              check every lesson's reference solutions"
 	@echo "make check L=03-joins  check your own exercises for one lesson"
 	@echo "make sql               run every queries.sql against a fresh SQLite village"
+	@echo "make book              preview the course website at http://127.0.0.1:8000"
 
 test:
 	@failed=0; \
@@ -35,3 +36,8 @@ sql:
 	done; \
 	rm -rf "$$tmp"; \
 	exit $$failed
+
+# The same build as .github/workflows/book.yml, served locally with live reload.
+book:
+	@command -v mkdocs >/dev/null || { echo "first: pip install -r book/requirements.txt"; exit 2; }
+	@NO_MKDOCS_2_WARNING=1 mkdocs serve

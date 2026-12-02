@@ -1,0 +1,4 @@
+# Tools that build the course website (see mkdocs.yml).  Pinned so the
+# published site and a local preview are built the same way.
+mkdocs==1.6.1
+mkdocs-material==9.8.2

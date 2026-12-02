@@ -1,0 +1,90 @@
+# The course as a website: https://richardgong1987.github.io/prolog-basic/
+# Preview it locally with `make book`.  .github/workflows/book.yml publishes it
+# on every push to main.
+
+site_name: Prolog for SQL people
+site_description: A step-by-step Prolog course for programmers who already know SQL.
+site_url: https://richardgong1987.github.io/prolog-basic/
+repo_url: https://github.com/richardgong1987/prolog-basic
+repo_name: prolog-basic
+edit_uri: edit/main/
+
+# The pages are the repository's own Markdown files.  book/pages links to them
+# because MkDocs cannot use the folder that holds mkdocs.yml as its docs_dir.
+docs_dir: book/pages
+hooks:
+  - book/hooks.py
+# Links to code open on GitHub (see book/hooks.py), so the site needs no copies.
+exclude_docs: |
+  *.pl
+  *.sql
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      # GitHub's heading ids, so a link like README.md#summary works on both.
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+extra_javascript:
+  - assets/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Course overview: README.md
+  - Running the code: docs/running.md
+  - Cheatsheet: docs/cheatsheet.md
+  - "Part I · The relational core":
+      - "01 · Facts: the knowledge base": lessons/01-facts/README.md
+      - "02 · Asking questions": lessons/02-queries/README.md
+      - "03 · Joins: combining facts": lessons/03-joins/README.md
+      - "04 · Rules: saved queries": lessons/04-rules/README.md
+  - "Part II · How Prolog thinks":
+      - "05 · Terms and unification": lessons/05-unification/README.md
+      - "06 · How Prolog searches": lessons/06-search/README.md
+      - "07 · Arithmetic": lessons/07-arithmetic/README.md
+      - "08 · Recursion": lessons/08-recursion/README.md
+      - "09 · Lists": lessons/09-lists/README.md
+  - "Part III · Working with knowledge":
+      - "10 · Negation and the closed world": lessons/10-negation/README.md
+      - "11 · Control: cut, if-then-else, errors": lessons/11-control/README.md
+      - "12 · Collecting answers": lessons/12-aggregation/README.md
+      - "13 · Changing the database": lessons/13-updates/README.md
+      - "14 · Text: atoms, strings and output": lessons/14-text/README.md
+  - "Part IV · Put it all together":
+      - "15 · Capstone: a logic puzzle": lessons/15-puzzle/README.md
+      - "16 · Capstone: finding routes": lessons/16-routes/README.md

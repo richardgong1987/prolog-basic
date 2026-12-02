@@ -21,6 +21,9 @@ remember it. The full mapping is on one page: **[docs/cheatsheet.md](docs/cheats
 All examples use one small, story-like dataset: **Acorn Village**, where a family of rabbits and a
 family of bears live in four houses and like various snacks.
 
+Read it as a website, with a sidebar, search and rendered formulas:
+**<https://richardgong1987.github.io/prolog-basic/>**
+
 ---
 
 ## Quick start
@@ -110,7 +113,8 @@ lessons/NN-topic/
   solutions.pl            reference answers
 official/
   likes.pl, trace.pl      demos shipped with SWI-Prolog (public domain), used in lessons 01 and 06
-Makefile                  make test · make check L=01-facts · make sql
+mkdocs.yml, book/         the website: these same pages with a sidebar and search (make book)
+Makefile                  make test · make check L=01-facts · make sql · make book
 ```
 
 ## Checking the whole course

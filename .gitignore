@@ -23,3 +23,6 @@ logtalk_doclet_logs/
 
 # SQLite databases created while following docs/running.md
 *.db
+
+# The website build output (make book / mkdocs build)
+site/

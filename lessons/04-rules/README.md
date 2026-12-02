@@ -399,7 +399,7 @@ Benny has two reasons to send an invitation. Grandma Rosie gets one by name. The
 
 ![Benny works on his birthday invitations before addressing the envelopes](images/invitations.webp)
 
-<details>
+<details markdown>
 <summary>After exercise 4.4, visit the party and check your guest list</summary>
 
 ![Benny hosts his birthday party for Grandma Rosie, Bella, Coco and Teddy](images/bennys-birthday-party.webp)
