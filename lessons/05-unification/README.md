@@ -1,6 +1,6 @@
 # Lesson 05 — Terms and unification
 
-> **Part II · How Prolog thinks** — lesson 5 of 16
+> **Part II · How Prolog thinks** — lesson 5 of 22
 > **SQL you already know:** `WHERE a = b`, `JOIN … ON`, dynamic SQL
 > **From Java / JS / Go / Python:** structs and records, destructuring, Python `match`, Java record
 > patterns, `final` / `const`, reflection

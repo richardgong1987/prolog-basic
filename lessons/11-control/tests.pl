@@ -93,6 +93,28 @@ test(unknown_procedure_error, E == existence_error(procedure, nope/1)) :-
 test(must_be_positive_integer, E == type_error(positive_integer, 0)) :-
     catch(must_be(positive_integer, 0), error(E, _), true).
 
+test(naive_exception_still_says_yes) :-
+    boat_rider_naive(bruno).
+
+test(cut_fail_says_no, fail) :-
+    boat_rider(bruno).
+
+test(cut_fail_general_rule) :-
+    boat_rider(teddy).
+
+test(cut_fail_with_unbound_name_finds_nobody, Riders == []) :-
+    findall(N, boat_rider(N), Riders).
+
+test(exceptions_table_works_both_ways,
+     Riders == [rosie, tom, lily, benny, bella, coco, teddy]) :-
+    findall(N, boat_rider_safe(N), Riders).
+
+test(not_provable_true) :-
+    not_provable(likes(tom, _)).
+
+test(not_provable_false, fail) :-
+    not_provable(likes(teddy, honey)).
+
 :- end_tests(lesson11_examples).
 
 
@@ -162,5 +184,17 @@ test(ex11_6_one_answer_only, all(Name == [tom])) :-
 
 test(ex11_6_empty_house, fail) :-
     oldest_in_house(yellow_house, _).
+
+test(ex11_7_given_child, true) :-
+    oak_climber(benny).
+
+test(ex11_7_the_exception, fail) :-
+    oak_climber(coco).
+
+test(ex11_7_grown_ups_may_not_climb, fail) :-
+    oak_climber(rosie).
+
+test(ex11_7_works_with_unbound_name, set(Name == [bella, benny, teddy])) :-
+    oak_climber(Name).
 
 :- end_tests(lesson11_exercises).

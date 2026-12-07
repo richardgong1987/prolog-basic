@@ -1,6 +1,6 @@
 # Lesson 03 — Joins: combining facts (≈ JOIN)
 
-> **Part I · The relational core** — lesson 3 of 16
+> **Part I · The relational core** — lesson 3 of 22
 > **SQL you already know:** `JOIN … ON`, self-joins, `OR`, `CROSS JOIN`, `SELECT` without `DISTINCT`
 > **You will learn:** how one shared variable joins two tables, how to chain three or four tables,
 > how to join a table with itself, how to say OR, and what the query optimiser no longer does for you.

@@ -1,11 +1,11 @@
 # Lesson 08 — Recursion (≈ `WITH RECURSIVE`)
 
-> **Part II · How Prolog thinks** — lesson 8 of 16
+> **Part II · How Prolog thinks** — lesson 8 of 22
 > **SQL you already know:** `WITH RECURSIVE`, `UNION` vs `UNION ALL`, a depth column
 > **From Java / JS / Go / Python:** recursive functions, `yield from`, `@functools.cache`, `for` loops
 > **You will learn:** how a rule can use itself, why every recursion needs a base case and a
 > shrinking step, why *left* recursion loops, how `:- table` fixes it and handles cycles, how to
-> count while recursing, and how recursion replaces loops.
+> count while recursing, how two rules can call each other, and how recursion replaces loops.
 
 ---
 
@@ -379,7 +379,81 @@ false.
 > function as a fold:
 > $$0! = 1, \qquad n! = n \cdot (n-1)! \quad (n > 0) \qquad\qquad \mathit{acc}(n, a) = \begin{cases} a & n = 0 \\ \mathit{acc}(n-1,\, a \cdot n) & n > 0 \end{cases}, \quad n! = \mathit{acc}(n, 1)$$
 
-## 9. Recursion replaces loops
+## 9. Two rules that call each other
+
+A rule does not have to call **itself** directly. Rule `a` may call rule `b`, and `b` may call `a`
+again. That is still recursion, just with a detour. It is called **mutual** (or **indirect**)
+recursion.
+
+Bella and Benny play a game on the stepping stones across the pond. Bella hops on the **even**
+stones, Benny on the **odd** ones, and stone `0` is the bank where Bella starts. How do you know
+whose stone number `7` is? Step back one stone and ask the other player:
+
+```prolog
+is_even(0).                  % the bank is Bella's
+is_even(N) :-
+    N > 0,
+    M is N - 1,
+    is_odd(M).               % N is even if the stone before it is odd
+
+is_odd(N) :-
+    N > 0,
+    M is N - 1,
+    is_even(M).              % N is odd if the stone before it is even
+```
+
+```prolog
+?- is_even(4).
+true ;
+false.
+
+?- is_odd(7).
+true ;
+false.
+
+?- is_odd(4).
+false.
+```
+
+The `false` after `;` is Prolog trying the second clause of `is_even(0)` as well, where `0 > 0`
+fails, just like `factorial/2` above.
+
+Neither rule makes sense alone, but together they always reach the bank, `is_even(0)`. The measure
+still shrinks: every call, to either rule, is one stone closer to `0`. Only **one** of the two
+needs a base case, because every path through them ends in it.
+
+```python
+def is_even(n):
+    return n == 0 or is_odd(n - 1)
+
+def is_odd(n):
+    return n > 0 and is_even(n - 1)
+```
+
+The same idea works on the family tree. Coco is two generations below Rosie, Tom is one:
+
+```prolog
+odd_generation(A, D) :-  parent(A, D).
+odd_generation(A, D) :-  parent(A, M), even_generation(M, D).
+even_generation(A, D) :- parent(A, M), odd_generation(M, D).
+```
+
+```prolog
+?- findall(D, odd_generation(rosie, D), Ds).
+Ds = [tom, lily].
+
+?- findall(D, even_generation(rosie, D), Ds).
+Ds = [benny, bella, coco].
+```
+
+SQL can do this with **one** recursive CTE and a parity column, `generations % 2`. Prolog does not
+need the column: the rule you are *in* remembers whether you are on an odd or an even step.
+
+> **Formally.** Mutual recursion is a system of equations solved together. With $P$ the parent
+> relation, $O$ odd generations and $E$ even ones:
+> $$\begin{aligned} O &= P \;\cup\; (P \circ E) \\ E &= P \circ O \end{aligned} \qquad\Longrightarrow\qquad O = \bigcup_{k \ge 0} P^{2k+1}, \quad E = \bigcup_{k \ge 1} P^{2k}$$
+
+## 10. Recursion replaces loops
 
 | You want to … | Java / Python | Prolog |
 | --- | --- | --- |
@@ -420,6 +494,7 @@ false.
 | fixpoint, no duplicates | `UNION` | `:- table` | memoisation (`@cache`) | $\operatorname{lfp}(F)$ |
 | depth column | `depth + 1` | counter argument | a `depth` parameter | $(a, d) \in R^{n}$ |
 | loop with a running total | — | accumulator + last call | `for` + `total += x` | a fold |
+| two rules calling each other | one CTE + a `depth % 2` column | `is_even/1` ↔ `is_odd/1` | mutually recursive functions | $O = P \cup (P \circ E),\; E = P \circ O$ |
 
 ---
 
@@ -439,5 +514,6 @@ $ swipl -g run_tests -t halt lessons/08-recursion/exercises.pl
 | 8.4 | ★★ | `digit_sum/2`: add up the decimal digits of a number with `//` and `mod`. |
 | 8.5 | ★★ | `same_generation/2`: two animals at the same level of the same family tree. |
 | 8.6 | ★★★ | `relative/2`: connected through parent links in *any* direction, which needs tabling. |
+| 8.7 | ★★ | `turn_of/2`: two rules that call each other decide whose turn it is in a game of three. |
 
 **Next:** [Lesson 09 — Lists](../09-lists/README.md)

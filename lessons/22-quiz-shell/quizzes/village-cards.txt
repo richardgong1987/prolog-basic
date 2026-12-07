@@ -1,0 +1,18 @@
+% The same quiz as village.txt, written the other way: one card is one
+% complete term.  There are no markers; the end of the file ends the box.
+% MaxPoints is not written down: the reader works it out (exercise 22.3).
+
+quiz_title('How well do you know Acorn Village?').
+
+question('Who lives in the green house with Teddy?',
+         [ans(tom, 0), ans(lily, 0), ans(bruno, 10)]).
+question('How old is Grandma Rosie?',
+         [ans(7, 0), ans(40, 3), ans(70, 10)]).
+question('Which snack does nobody like?',
+         [ans(honey, 0), ans(carrot, 0), ans(broccoli, 10)]).
+question('What kind of animal is Bruno?',
+         [ans(rabbit, 0), ans(bear, 10), ans(owl, 0)]).
+
+feedback(0,  15, 'Come and visit Acorn Village more often!').
+feedback(16, 30, 'You know the village quite well.').
+feedback(31, 40, 'You are a true Acorn villager!').

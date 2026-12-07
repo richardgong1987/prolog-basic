@@ -1,0 +1,31 @@
+% Mr. Owl's quiz card box: "How well do you know Acorn Village?"
+%
+% The format, one Prolog term after another, each ending with a full stop:
+%   the title;
+%   for every question: its text, then Answer. Points. pairs, then end;
+%   endquestions;
+%   for every feedback range: Low. High. 'Message'.;
+%   endmarkscheme.
+% Lines starting with % are comments: read/2 skips them.
+
+'How well do you know Acorn Village?'.
+
+'Who lives in the green house with Teddy?'.
+    tom. 0.   lily. 0.   bruno. 10.   end.
+
+'How old is Grandma Rosie?'.
+    7. 0.   40. 3.   70. 10.   end.
+
+'Which snack does nobody like?'.
+    honey. 0.   carrot. 0.   broccoli. 10.   end.
+
+'What kind of animal is Bruno?'.
+    rabbit. 0.   bear. 10.   owl. 0.   end.
+
+endquestions.
+
+0.  15. 'Come and visit Acorn Village more often!'.
+16. 30. 'You know the village quite well.'.
+31. 40. 'You are a true Acorn villager!'.
+
+endmarkscheme.

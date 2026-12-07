@@ -1,0 +1,5 @@
+% Orders handed to Bella at the lemonade stand, one term per order.
+% Every term ends with a full stop, so read/2 can read them one by one.
+order(coco, lemonade).
+order(teddy, cookie).
+order('Mr. Owl', lemonade).

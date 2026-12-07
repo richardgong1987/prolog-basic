@@ -1,12 +1,12 @@
 # Lesson 11 — Control: cut, if-then-else, errors
 
-> **Part III · Working with knowledge** — lesson 11 of 16
+> **Part III · Working with knowledge** — lesson 11 of 22
 > **SQL you already know:** `CASE WHEN`, `LIMIT 1`, `SIGNAL SQLSTATE`
 > **From Java / JS / Go / Python:** `if / else if / else`, the ternary `?:`, `return` from inside a
 > loop, `next(generator)`, `Optional`, `try / catch`, `raise / except`
 > **You will learn:** how to make a choice, how to stop searching once you have an answer, the cut
-> `!` and the bug it causes when used carelessly, how many answers a predicate gives, and how to throw
-> and catch errors.
+> `!` and the bug it causes when used carelessly, how to write an exception to a rule (cut-fail), how
+> many answers a predicate gives, and how to throw and catch errors.
 
 ---
 
@@ -245,7 +245,104 @@ does. Better still, prefer `( C -> T ; E )`, which cannot have this bug.
 > **Formally.** Let $P^{-}$ be program $P$ with its cuts deleted:
 > $$\text{green} \iff \mathit{Ans}_{P}(Q) = \mathit{Ans}_{P^{-}}(Q) \;\; \forall Q \qquad \text{red} \iff \exists Q : \mathit{Ans}_{P}(Q) \neq \mathit{Ans}_{P^{-}}(Q)$$
 
-## 5. How many answers? Determinism
+## 5. Cut-fail: the exception to the rule
+
+The village has a little rowing boat on the pond. The rule is simple: **every animal may ride the
+boat**. There is one exception: Papa Bruno. He is so big that the boat would sink.
+
+A rule with an exception is very common: *“all birds fly, except penguins”*. The first idea is to
+write the exception as a clause that fails:
+
+```prolog
+boat_rider_naive(bruno) :- fail.                 % "bruno: no!"
+boat_rider_naive(Name) :- animal(Name, _, _, _). % "everybody: yes"
+```
+
+```prolog
+?- boat_rider_naive(bruno).
+true.
+```
+
+It does not work. The first clause fails, so Prolog simply **backtracks to the next clause**, and the
+general rule says yes. A failing clause does not say *no*. It only says *not this way*.
+
+To say a real *no*, the exception must also stop Prolog from trying the other clauses. That is
+**cut-fail**, `!, fail`:
+
+```prolog
+boat_rider(bruno) :- !, fail.                    % commit to this clause, then fail
+boat_rider(Name) :- animal(Name, _, _, _).
+```
+
+```prolog
+?- boat_rider(bruno).
+false.
+
+?- boat_rider(teddy).
+true.
+```
+
+Read `!, fail` as *“stop here, and the answer is no”*. The cut throws away the second clause, then
+`fail` fails, and nothing is left to try.
+
+**The trap.** Cut-fail is a red cut, and it only works when the name is **given**. Ask *“who may
+ride?”* and the first clause's head `boat_rider(bruno)` happily unifies with the unknown `Name`:
+
+```prolog
+?- findall(N, boat_rider(N), Riders).
+Riders = [].
+```
+
+Nobody may ride! `Name = bruno`, cut, fail: the cut has removed the general rule for **everyone**. The
+safe, declarative way keeps the exceptions in their own table and uses negation (lesson 10):
+
+```prolog
+too_heavy(bruno).
+
+boat_rider_safe(Name) :-
+    animal(Name, _, _, _),
+    \+ too_heavy(Name).
+```
+
+```prolog
+?- findall(N, boat_rider_safe(N), Riders).
+Riders = [rosie, tom, lily, benny, bella, coco, teddy].
+```
+
+```sql
+SELECT name FROM animals
+WHERE name NOT IN (SELECT name FROM too_heavy);
+```
+
+**`\+` is cut-fail in disguise.** Prolog's own negation can be written with exactly this trick:
+
+```prolog
+not_provable(Goal) :- call(Goal), !, fail.   % Goal can be proved: commit, then say no
+not_provable(_).                             % otherwise: yes
+```
+
+```prolog
+?- not_provable(likes(tom, _)).
+true.
+
+?- not_provable(likes(teddy, honey)).
+false.
+```
+
+That is why lesson 10's safety rule exists: inside `\+` there is a cut, and a cut does not care which
+bindings it throws away. SWI-Prolog also has `not/1`, an older name for `\+` that behaves the same.
+Old books write `not dog(fido)`. New code writes `\+ dog(fido)`.
+
+**Which to use?** Prefer the exceptions table with `\+`: it works in every direction and reads like
+the sentence it stands for. Use cut-fail only in a predicate that is always called with its argument
+given, and say so in its documentation (`boat_rider(+Name)`).
+
+> **Formally.** A default rule with exceptions $E$: $\mathit{rider}(x) \Leftarrow \mathit{animal}(x) \wedge x \notin E$,
+> with $E = \lbrace \mathsf{bruno} \rbrace$. Cut-fail computes it only for a call whose argument is
+> given; for an unbound $X$ it wrongly answers nobody. Negation as failure is itself cut-fail:
+> $$\backslash\!+\, G = \begin{cases} \text{false} & KB \vdash G \quad (\text{commit with } !\text{, then fail}) \\ \text{true} & \text{otherwise} \end{cases} \qquad\qquad \mathit{Ans}(\mathit{boatRider}(X)) = \emptyset$$
+
+## 6. How many answers? Determinism
 
 Every predicate has a promise about how many answers it gives. SWI-Prolog documentation writes it
 after `is`, as in `%! age_of(+Name, -Age) is det.` in `lesson.pl`.
@@ -274,7 +371,7 @@ In the argument descriptions, `+` means “must be given”, `-` means “is an 
 > **Formally.** With $n = \lvert \mathit{Ans}(G) \rvert$: det $\iff n = 1$, semidet $\iff n \le 1$, multi
 > $\iff n \ge 1$, nondet $\iff n \ge 0$.
 
-## 6. Errors: `throw/1` and `catch/3`
+## 7. Errors: `throw/1` and `catch/3`
 
 Failing is not the same as being wrong. `first_favourite(tom, F)` fails because Tom really has no
 favourite. That is a normal answer. Asking for the age of an animal that does not exist, or
@@ -368,6 +465,10 @@ You can throw *any* term, e.g. `throw(oops)`, but stick to `error(Formal, _)`. T
 
 - **Output in the head before a cut.** `max_buggy(X, Y, X) :- X >= Y, !.` answers `true` to
   `max_buggy(5, 3, 3)`. Bind outputs after the cut.
+- **A failing clause as an exception.** `p(bruno) :- fail.` does not say no: Prolog tries the next
+  clause. Use `!, fail`, or better, an exceptions table with `\+`.
+- **Cut-fail with an unknown argument.** `boat_rider(X)` binds `X = bruno`, cuts and fails, so it
+  answers nobody. Cut-fail only works when the argument is given.
 - **If-then without else.** `( C -> T )` fails when `C` fails. Write `( C -> T ; true )` if you mean
   “otherwise nothing”.
 - **Expecting `->` to try every answer of the condition.** It commits to the first. Use `*->` or
@@ -389,6 +490,7 @@ You can throw *any* term, e.g. `throw(oops)`, but stick to `error(Formal, _)`. T
 | commit / stop searching | — | `!` | `return` inside a loop | prune branches $c_{i+1..n}$ |
 | harmless cut | — | green cut | an early `return` that skips useless work | $\mathit{Ans}_P = \mathit{Ans}_{P^-}$ |
 | dangerous cut | — | red cut | | $\mathit{Ans}_P \neq \mathit{Ans}_{P^-}$ |
+| an exception to a rule | `WHERE name NOT IN (SELECT …)` | `p(x) :- !, fail.` (given args only), or `\+ exception(X)` | `if x in exceptions: return False` | $p(x) \Leftarrow b(x) \wedge x \notin E$ |
 | how many answers | — | `det`, `semidet`, `nondet`, `multi` | `T`, `Optional`, `Iterator` | $n = 1$, $\le 1$, $\ge 0$, $\ge 1$ |
 | raise an error | `SIGNAL SQLSTATE` | `throw(error(F, _))` | `throw` / `raise` | $G \Uparrow e$ |
 | handle an error | `DECLARE … HANDLER` | `catch(G, Pattern, R)` | `try / catch` | $R\sigma$ with $\sigma = \mathrm{mgu}(e, P)$ |
@@ -425,5 +527,6 @@ but only after a real attempt.
 | 11.4 | ★★ | `share_cookies/4`: share cookies fairly, with proper errors for bad input. |
 | 11.5 | ★★★ | `try_age/2`: catch only “no such animal”, and let every other error through. |
 | 11.6 | ★★★ | `oldest_in_house/2`: exactly one answer per house, using lesson 10's negation. |
+| 11.7 | ★★ | `oak_climber/1`: every child may climb the old oak, except Coco, in every direction. |
 
 **Next:** [Lesson 12 — Collecting answers (≈ GROUP BY)](../12-aggregation/README.md)

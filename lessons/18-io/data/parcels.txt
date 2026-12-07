@@ -1,0 +1,4 @@
+parcel(bruno, teddy, 3).
+parcel(lily,  coco,  1).
+parcel(rosie, benny, 2).
+parcel(tom,   coco,  4).

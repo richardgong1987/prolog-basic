@@ -1,6 +1,6 @@
 # Lesson 02 — Asking questions (≈ SELECT … WHERE)
 
-> **Part I · The relational core** — lesson 2 of 16
+> **Part I · The relational core** — lesson 2 of 22
 > **SQL you already know:** `SELECT`, `WHERE`, `AND`, comparison operators, a cursor
 > **From Java / JS / Go / Python:** iterators, destructuring with blanks
 > **You will learn:** how variables fill in columns, how to step through many answers, how to

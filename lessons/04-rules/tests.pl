@@ -49,6 +49,18 @@ test(computed_column_backwards, all(Who == [bella])) :-
 test(rules_cannot_be_typed_as_queries, throws(error(existence_error(procedure, _), _))) :-
     call(user:(:-), foo(_), animal(_, _, _, _)).
 
+test(goal_order_changes_answer_order,
+     Pairs == [tom-meadow_lane, benny-meadow_lane, bella-meadow_lane,
+               rosie-meadow_lane, lily-meadow_lane, coco-meadow_lane,
+               bruno-river_road, teddy-river_road]) :-
+    findall(N-S, lives_on_by_house(N, S), Pairs).
+
+test(goal_order_keeps_the_same_answers, Sorted1 == Sorted2) :-
+    findall(N-S, lives_on(N, S), Pairs1),
+    findall(N-S, lives_on_by_house(N, S), Pairs2),
+    msort(Pairs1, Sorted1),
+    msort(Pairs2, Sorted2).
+
 :- end_tests(lesson04_examples).
 
 

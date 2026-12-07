@@ -57,6 +57,21 @@ test(factorial_is_one_way, throws(error(instantiation_error, _))) :-
 test(countdown_prints_then_lifts_off, Output == "3\n2\n1\nlift-off!\n") :-
     with_output_to(string(Output), once(countdown(3))).
 
+test(is_even_four, nondet) :-
+    is_even(4).
+
+test(is_odd_seven, nondet) :-
+    is_odd(7).
+
+test(four_is_not_odd, fail) :-
+    is_odd(4).
+
+test(odd_generations_of_rosie, Ds == [tom, lily]) :-
+    findall(D, odd_generation(rosie, D), Ds).
+
+test(even_generations_of_rosie, Ds == [benny, bella, coco]) :-
+    findall(D, even_generation(rosie, D), Ds).
+
 :- end_tests(lesson08_examples).
 
 
@@ -109,5 +124,15 @@ test(ex8_6_teddy_relatives, [set(X == [bruno]), timeout(5)]) :-
 
 test(ex8_6_different_families_are_not_relatives, [fail, timeout(5)]) :-
     relative(coco, teddy).
+
+test(ex8_7_first_turns, all(N-Who == [0-bella, 1-benny, 2-coco, 3-bella])) :-
+    between(0, 3, N),
+    turn_of(N, Who).
+
+test(ex8_7_turn_seven, all(Who == [benny])) :-
+    turn_of(7, Who).
+
+test(ex8_7_turn_twelve, all(Who == [bella])) :-
+    turn_of(12, Who).
 
 :- end_tests(lesson08_exercises).

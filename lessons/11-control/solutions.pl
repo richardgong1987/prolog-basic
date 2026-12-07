@@ -75,5 +75,18 @@ oldest_in_house(House, Name) :-
     !.
 
 
+%   Exercise 11.7 -- the exception lives in its own table and is
+%   checked with \+ after Name is bound, so the rule runs in every
+%   direction.  A cut-fail clause  oak_climber(coco) :- !, fail.  would
+%   make  ?- oak_climber(N).  answer nobody at all.
+
+too_little(coco).
+
+oak_climber(Name) :-
+    animal(Name, _, Age, _),
+    Age < 18,
+    \+ too_little(Name).
+
+
 :- use_module(library(plunit)).   % must be loaded here, before the include
 :- include(tests).

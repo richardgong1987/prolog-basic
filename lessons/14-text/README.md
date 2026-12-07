@@ -1,6 +1,6 @@
 # Lesson 14 — Text: atoms, strings and output
 
-> **Part III · Working with knowledge** — lesson 14 of 16
+> **Part III · Working with knowledge** — lesson 14 of 22
 > **SQL you already know:** `CONCAT`, `SUBSTRING`, `INSTR`, `LIKE`, `UPPER`, `LENGTH`, `CONCAT_WS`
 > **From Java / JS / Go / Python:** interned strings and symbols, `split` / `join`, `printf`, f-strings
 > **You will learn:** the four ways Prolog holds text, how to measure, cut, search, split and join it,

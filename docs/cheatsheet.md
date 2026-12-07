@@ -46,6 +46,8 @@ $KB$: the knowledge base; $\vdash$: "can be proved from".
 | computed column | `SELECT age + 1` | `Next is Age + 1` | $X = [\![e]\!]$ | 04, [07](../lessons/07-arithmetic/README.md) |
 | recursive query | `WITH RECURSIVE` | a rule that calls itself | $T = R \cup (R \circ T)$, $R^{+} = \bigcup_{n \ge 1} R^n$ | [08](../lessons/08-recursion/README.md) |
 | CTE fixpoint semantics | (how CTEs are evaluated) | `:- table p/2.` | least fixpoint | 08 |
+| two rules calling each other | one CTE + a `depth % 2` column | `is_even/1` ↔ `is_odd/1` (mutual recursion) | $O = P \cup (P \circ E),\ E = P \circ O$ | 08 |
+| what vs how | the query vs its plan | declarative vs procedural reading of a rule | $P \models Q\theta$ vs $\mathit{Ans}_P(Q)$ | 04 |
 
 ## Negation
 
@@ -55,6 +57,7 @@ $KB$: the knowledge base; $\vdash$: "can be proved from".
 | anti-join | `LEFT JOIN … WHERE b.id IS NULL` | `animal(N,_,_,_), \+ likes(N,_)` | $R \setminus (R \ltimes S)$ | 10 |
 | for all (division) | `NOT EXISTS (… AND NOT EXISTS …)` | `forall(Cond, Action)` | $\forall x\,(C \Rightarrow A) \equiv \neg\exists x\,(C \wedge \neg A)$ | 10 |
 | not equal | `<>` | `\==` (terms), `=\=` (numbers), `dif/2` | $\neq$ | 02, [05](../lessons/05-unification/README.md), 10 |
+| an exception to a rule | `WHERE name NOT IN (SELECT …)` | `\+ exception(X)`; `p(x) :- !, fail.` only for given arguments | $p(x) \Leftarrow b(x) \wedge x \notin E$ | 11 |
 
 ## Aggregation
 
@@ -92,6 +95,53 @@ $KB$: the knowledge base; $\vdash$: "can be proved from".
 | `SUBSTRING`, `LIKE` | `SUBSTRING(…)`, `LIKE '%b%'` | `sub_atom/5` | 14 |
 | `UPPER` | `UPPER(name)` | `upcase_atom/2` | 14 |
 | formatting | `FORMAT()`, `printf` | `format/2`, `format(atom(A), …)` | 14 |
+
+## Operators and syntax
+
+| Idea | SQL | Prolog | Math | Lesson |
+| --- | --- | --- | --- | --- |
+| an expression is a tree | the parser's expression tree | `write_canonical(1+2*3)` prints `+(1,*(2,3))` | $f(t_1, t_2)$ | [17](../lessons/17-operators/README.md) |
+| precedence / associativity | `*` before `+`; `10 - 4 - 3` is `3` | `current_op(P, Type, Name)`: lower `P` holds tighter; `yfx` groups left | $a - b - c = (a - b) - c$ | 17 |
+| declare an operator | `CREATE OPERATOR` (PostgreSQL) | `:- op(700, xfx, likes).`, then `rosie likes carrot` ≡ `likes(rosie, carrot)` | same term, new spelling | 17 |
+| set operations | `INTERSECT` / `UNION` / `EXCEPT` | `intersection/3`, `union/3`, `subtract/3` | $\cap$, $\cup$, $\setminus$ | 17 |
+
+## Input and output
+
+| Idea | SQL | Prolog | Math | Lesson |
+| --- | --- | --- | --- | --- |
+| print for people / for Prolog | `SELECT name` / `SELECT quote(name)` | `write/1` / `writeq/1`, `~w` / `~q` | $\mathit{read}(\mathit{writeq}(t)) = t$ | [18](../lessons/18-io/README.md) |
+| read one term | `FETCH` one row | `read(In, T)`; `T == end_of_file` at the end | $t_1, \dots, t_n$, then eof | 18 |
+| a file of facts in | `LOAD DATA INFILE` | `read/2` + `assertz/1` | $KB' = KB \cup \lbrace t_1, \dots, t_n \rbrace$ | 18 |
+| a table out | `SELECT … INTO OUTFILE`, `mysqldump` | `format(Out, "~q.~n", [T])`, `portray_clause/2` | $\mathit{load} \circ \mathit{save} = \mathit{id}$ | 18 |
+| open, use, always close | (the client does it) | `setup_call_cleanup(open(F, read, In), Use, close(In))` | | 18 |
+| a line of text | `LOAD DATA … LINES TERMINATED BY` | `read_line_to_string(In, Line)` | | 18 |
+
+## Loops
+
+| Idea | SQL | Prolog | Math | Lesson |
+| --- | --- | --- | --- | --- |
+| count from 1 to N | `WITH RECURSIVE n(i) …` | recursion with a counter, or `forall(between(1, N, I), …)` | $i = 1, \dots, N$ | 08, [19](../lessons/19-loops/README.md) |
+| for every row | cursor `OPEN / FETCH / CLOSE` | `G, Action, fail.` + `loop.`, or `forall(G, Action)` | $A\theta_1; \dots; A\theta_m$ | 19 |
+| loop until | `REPEAT … UNTIL … END REPEAT` | `repeat, Body, Test, !` | stop at the first round where the test holds | 19 |
+| ask until valid | `WHILE NOT valid DO … END WHILE` | `repeat, read(In, A), valid(A), !` | | 19 |
+
+## Grammars
+
+| Idea | SQL | Prolog | Math | Lesson |
+| --- | --- | --- | --- | --- |
+| a grammar rule | EBNF `a ::= b c` in the manual | `a --> b, c.` | $A \to \alpha$ | [20](../lessons/20-grammars/README.md) |
+| check a sentence | the parser's "syntax error" | `phrase(sentence, Words)` | $w \in L(G)$ | 20 |
+| look a word up while parsing | `WHERE w IN (SELECT name FROM foods)` | `[W], { food(W, _) }` | | 20 |
+| text → query | the SQL parser builds a plan | words → grammar → goal → `call/1` | | 20, [21](../lessons/21-robot/README.md) |
+
+## Whole programs
+
+| Idea | SQL | Prolog | Math | Lesson |
+| --- | --- | --- | --- | --- |
+| run a list of commands | `SUM(…) OVER (ORDER BY step)` | `foldl(step, Commands, S0, S)`, `scanl/4` | $s_j = \delta(c_j, s_{j-1})$ | 21 |
+| dispatch by name, safely | `PREPARE … EXECUTE` + an allow-list | `Goal =.. [Name \| Args]` after `allowed(Name/Arity)` | $f/n \in A$ | 21 |
+| engine + content | an app whose content lives in tables | a shell that loads facts, then plays them | $\mathit{quiz} = \mathit{play} \circ \mathit{setup}$ | [22](../lessons/22-quiz-shell/README.md) |
+| score ranges | `JOIN … ON s BETWEEN low AND high` | `feedback(L, H, M), between(L, H, S)` | $l \le s \le h$ | 22 |
 
 ## No SQL twin: think in code instead
 

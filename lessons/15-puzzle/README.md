@@ -1,6 +1,6 @@
 # Lesson 15 — Capstone: a logic puzzle
 
-> **Part IV · Reinforcement** — lesson 15 of 16
+> **Part IV · Reinforcement** — lesson 15 of 22
 > **SQL you already know:** `CROSS JOIN`, `WHERE`, CTEs, what a query optimizer does
 > **From Java / JS / Go / Python:** `itertools.permutations` plus a filter; nested loops with an early `continue`
 > **You will learn:** generate-and-test, `permutation/2` and `select/3`, how to turn each clue into a

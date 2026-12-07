@@ -1,0 +1,21 @@
+% Mr. Owl's second card box: the snack quiz.
+% Same format as village.txt -- the shell needs no new code.
+
+'The snack quiz'.
+
+'What colour is a carrot?'.
+    red. 0.   orange. 10.   green. 0.   end.
+
+'Which snack do both bears like?'.
+    apple. 2.   honey. 10.   strawberry. 0.   end.
+
+'How many animals like strawberries?'.
+    1. 0.   2. 5.   3. 10.   4. 5.   end.
+
+endquestions.
+
+0.  10. 'Time for a snack break!'.
+11. 25. 'Nicely done!'.
+26. 30. 'You are the snack champion!'.
+
+endmarkscheme.

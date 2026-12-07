@@ -1,6 +1,6 @@
 # Lesson 16 — Capstone: finding routes
 
-> **Part IV · Reinforcement** — lesson 16 of 16
+> **Part IV · Reinforcement** — lesson 16 of 22
 > **SQL you already know:** `WITH RECURSIVE`, `UNION` vs `UNION ALL`, `MIN … GROUP BY`, `ORDER BY … LIMIT`
 > **From Java / JS / Go / Python:** depth-first search with a `visited` set; memoization
 > **You will learn:** how to model a map as a weighted graph, why naive recursion never stops on a
@@ -396,4 +396,7 @@ $ swipl -g run_tests -t halt lessons/16-routes/exercises.pl
 | 16.5 | ★★ | `within_minutes/3`: every place you can reach in a given time. |
 | 16.6 | ★★★ | `itinerary/3`: the quickest route as one line of text. |
 
-You have finished the course. **Back to:** [the course overview](../../README.md)
+You have finished the core course. Part V takes Prolog out into the world: it reads and writes
+files, talks to the keyboard, understands sentences and runs two small programs from start to end.
+
+**Next:** [Lesson 17 — Operators: your own syntax](../17-operators/README.md)

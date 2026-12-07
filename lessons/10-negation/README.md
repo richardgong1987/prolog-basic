@@ -1,6 +1,6 @@
 # Lesson 10 — Negation and the closed world (≈ NOT EXISTS)
 
-> **Part III · Working with knowledge** — lesson 10 of 16
+> **Part III · Working with knowledge** — lesson 10 of 22
 > **SQL you already know:** `NOT EXISTS`, `LEFT JOIN … IS NULL`, `NOT IN`, `NULL`
 > **From Java / JS / Go / Python:** `not any(...)`, `all(...)`
 > **You will learn:** how to ask about what is *missing*, why Prolog has no `NULL`, the one ordering

@@ -99,6 +99,25 @@ try_age(_Name, _Result) :- fail.       % TODO
 oldest_in_house(_House, _Name) :- fail.   % TODO
 
 
+/*  Exercise 11.7 ★★  oak_climber(?Name) is nondet
+
+    The general rule: every child (younger than 18) may climb the old
+    oak.  The exception: Lily says Coco is still too little.  The
+    exception is given as a table, too_little/1, below.
+
+    Write oak_climber/1 so that it also works when Name is unknown --
+    so not with cut-fail (README section 5 shows why).
+
+        ?- oak_climber(benny).            true.
+        ?- oak_climber(coco).             false.
+        ?- oak_climber(N).                N = benny ; N = bella ; N = teddy.
+*/
+
+too_little(coco).
+
+oak_climber(_Name) :- fail.            % TODO
+
+
 % ---- tests: do not edit below this line ----------------------------------
 :- use_module(library(plunit)).   % must be loaded here, before the include
 :- include(tests).

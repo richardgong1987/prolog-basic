@@ -80,3 +80,13 @@ birthday_guest(bruno).
 birthday_guest(Name) :-
     animal(Name, _, _, blue_house),
     Name \== rosie.
+
+
+%!  lives_on_by_house(?Name, ?Street)
+%
+%   The same relation as lives_on/2 with the goals swapped: the same
+%   answers (declarative reading), in another order (procedural reading).
+
+lives_on_by_house(Name, Street) :-
+    house(House, Street),
+    animal(Name, _, _, House).

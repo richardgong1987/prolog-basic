@@ -1,6 +1,6 @@
 # Lesson 09 — Lists
 
-> **Part II · How Prolog thinks** — lesson 9 of 16
+> **Part II · How Prolog thinks** — lesson 9 of 22
 > **SQL you already know:** `GROUP_CONCAT`, `JSON_ARRAY`, `JSON_LENGTH`, `MEMBER OF`
 > **From Java / JS / Go / Python:** arrays and slices, destructuring `head, *tail = xs`, `map` /
 > `filter` / `reduce`, arrow functions, a linked list

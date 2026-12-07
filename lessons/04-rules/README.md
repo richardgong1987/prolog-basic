@@ -1,10 +1,11 @@
 # Lesson 04 — Rules: saved queries (≈ CREATE VIEW)
 
-> **Part I · The relational core** — lesson 4 of 16
+> **Part I · The relational core** — lesson 4 of 22
 > **SQL you already know:** `CREATE VIEW`, views built on views, `UNION ALL`
 > **From Java / JS / Go / Python:** functions, generators (`yield`)
 > **You will learn:** how to give a query a name with `:-`, how rules use other rules, how several
-> clauses add up, how to load and reload a file of rules, and why a rule works in every direction.
+> clauses add up, how to load and reload a file of rules, why a rule works in every direction, and
+> the two ways to read every rule.
 
 ---
 
@@ -353,6 +354,54 @@ false.
 > pattern of bound and free arguments is a selection on it:
 > $\sigma_{1=\mathsf{rosie}}(R)$, $\sigma_{2=\mathsf{coco}}(R)$, $\sigma_{1=\mathsf{rosie} \wedge 2=\mathsf{coco}}(R)$, $R$.
 
+## 10. Two ways to read a rule
+
+Every rule can be read in two ways, and a Prolog programmer uses both.
+
+**The declarative reading** says *what is true*. It is a sentence about the village:
+
+> Name lives on Street **if** Name lives in some House **and** that House is on Street.
+
+**The procedural reading** says *what Prolog does*. It is a recipe:
+
+> To find out whether Name lives on Street: **first** look up an animal and its House, **then** look
+> up that House's street. If the second step fails, go back and try the next animal.
+
+The declarative reading tells you whether the rule is **right**. The procedural reading tells you
+how fast it is, and in which **order** the answers come. SQL works the same way: you write *what*
+you want (`SELECT … JOIN …`), and the query planner decides *how*, for example which table to scan
+first. In Prolog **you** are the planner: goals run left to right, clauses top to bottom.
+
+Swap the two goals and the meaning stays the same:
+
+```prolog
+lives_on_by_house(Name, Street) :-
+    house(House, Street),              % first the houses ...
+    animal(Name, _, _, House).         % ... then who lives in each one
+```
+
+```prolog
+?- findall(N-S, lives_on(N, S), Pairs).
+Pairs = [rosie-meadow_lane, tom-meadow_lane, lily-meadow_lane, benny-meadow_lane,
+         bella-meadow_lane, coco-meadow_lane, bruno-river_road, teddy-river_road].
+
+?- findall(N-S, lives_on_by_house(N, S), Pairs).
+Pairs = [tom-meadow_lane, benny-meadow_lane, bella-meadow_lane, rosie-meadow_lane,
+         lily-meadow_lane, coco-meadow_lane, bruno-river_road, teddy-river_road].
+```
+
+The same eight answers, in a different order. The first rule walks the `animal` table, the second
+walks the `house` table, just like two query plans for one `JOIN`.
+
+Read every rule declaratively first: *is this sentence true?* Then read it procedurally: *does it
+finish, and is it quick?* Lesson 07 (`is` needs its inputs first) and lesson 08 (a rule that calls
+itself first loops forever) show where the procedural reading matters.
+
+> **Formally.** Let $P$ be the program and $Q$ a question. The declarative meaning is the set of
+> answers that follow logically; the procedural meaning is the sequence Prolog's search produces.
+> For a program without cuts, side effects or `is` whose search terminates, they agree as sets:
+> $$\lbrace \theta \mid P \models Q\theta \rbrace = \operatorname{set}\big(\mathit{Ans}_P(Q)\big), \qquad \text{goal and clause order change only the order of } \mathit{Ans}_P(Q)$$
+
 ---
 
 ## Common mistakes
@@ -365,6 +414,12 @@ false.
   warns `Singleton variables: [Kind]`. Use `_` for columns you don't need.
 - **A head variable missing from the body.** `everybody_likes(Food).` is true for *any* `Food`,
   even `everybody_likes(spaceships)`. A head variable must be tied down by the body.
+- **Redefining a built-in.** A file with `write(X) :- …` or `length(teddy, 7).` stops loading
+  with `No permission to modify static procedure write/1`. Built-ins are part of the language; pick
+  another name.
+- **The same predicate in two files.** If `rosie_snacks.pl` and `bruno_snacks.pl` both define
+  `snack/1`, loading the second one **replaces** the first: Prolog warns
+  `Redefined static procedure snack/1` and Rosie's snacks are gone. Keep each predicate in one file.
 - **Scattering clauses.** Keep all clauses of one predicate together, or Prolog warns
   `Clauses of … are not together in the source-file`.
 
@@ -382,6 +437,7 @@ false.
 | computed column | `SELECT age + 1` | `X is Age + 1` in the body | $\pi_{A+1}$ |
 | show definition | `SHOW CREATE VIEW` | `listing(name)` | |
 | reload | `CREATE OR REPLACE VIEW` | edit the file, `make.` | |
+| what vs how | the query vs the query plan | declarative vs procedural reading | $P \models Q\theta$ vs $\mathit{Ans}_P(Q)$ |
 
 The SQL for this lesson is in [`queries.sql`](queries.sql).
 

@@ -13,6 +13,9 @@ So most Prolog ideas have a SQL twin you already understand:
 | `WITH RECURSIVE` | a recursive rule |
 | `NOT EXISTS` | `\+` |
 | `GROUP BY`, `COUNT` | `aggregate_all/3`, `bagof/3` |
+| `UNION`, `INTERSECT`, `EXCEPT` | `union/3`, `intersection/3`, `subtract/3` |
+| `LOAD DATA INFILE`, `INTO OUTFILE` | `read/2` + `assertz/1`, `open/3` + `portray_clause/2` |
+| `REPEAT … UNTIL` | `repeat`, a cut, a failure-driven loop |
 
 Where SQL has no twin (unification, backtracking, lists, cut), the lessons use Java / JS / Go /
 Python instead. Every concept ends with a short **math** statement, the most compact way to
@@ -23,6 +26,9 @@ family of bears live in four houses and like various snacks.
 
 Read it as a website, with a sidebar, search and rendered formulas:
 **<https://richardgong1987.github.io/prolog-basic/>**
+
+What's new: **[the changelog](https://github.com/richardgong1987/prolog-basic/blob/main/CHANGELOG.md)**
+lists what each update added. The latest added Part V, lessons 17–22.
 
 ---
 
@@ -93,6 +99,17 @@ The course goes from easy to deep, then on to practice.
 | 15 | [Capstone: a logic puzzle](lessons/15-puzzle/README.md) | `CROSS JOIN` + `WHERE` |
 | 16 | [Capstone: finding routes](lessons/16-routes/README.md) | recursive CTE with a path |
 
+### Part V · Talking to the world: programs that read, write and talk back
+
+| # | Lesson | You already know |
+| --- | --- | --- |
+| 17 | [Operators: your own syntax](lessons/17-operators/README.md) | operator precedence, `UNION`/`INTERSECT`/`EXCEPT` |
+| 18 | [Input and output: keyboard, screen and files](lessons/18-io/README.md) | `LOAD DATA INFILE`, `INTO OUTFILE`, cursors |
+| 19 | [Loops: repeat, fail and menus](lessons/19-loops/README.md) | `REPEAT … UNTIL`, cursor loops |
+| 20 | [Grammar rules: reading sentences (DCG)](lessons/20-grammars/README.md) | the SQL parser, regex, EBNF |
+| 21 | [Capstone: a robot that obeys commands](lessons/21-robot/README.md) | dynamic SQL with an allow-list, `SUM() OVER` |
+| 22 | [Capstone: a quiz shell](lessons/22-quiz-shell/README.md) | content in tables, `JOIN … BETWEEN` |
+
 ## What is in this repository
 
 ```
@@ -111,10 +128,13 @@ lessons/NN-topic/
   exercises.pl            exercises with TODO stubs: your work goes here
   tests.pl                checks for the README examples and the exercises
   solutions.pl            reference answers
+  images/                 the story and exercise illustrations
+  data/, quizzes/         small text files the lesson reads (lessons 18 and 22)
 official/
   likes.pl, trace.pl      demos shipped with SWI-Prolog (public domain), used in lessons 01 and 06
 mkdocs.yml, book/         the website: these same pages with a sidebar and search (make book)
 Makefile                  make test · make check L=01-facts · make sql · make book
+CHANGELOG.md              what each update to the course added
 ```
 
 ## Checking the whole course
@@ -126,14 +146,14 @@ $ make sql      # every queries.sql runs on a fresh SQLite village
 
 ## Beyond this course
 
-The 16 lessons cover the core language thoroughly. These topics build on it and were left out on
+The 22 lessons cover the core language thoroughly. These topics build on it and were left out on
 purpose:
 
 | Topic | What it is | You already know |
 | --- | --- | --- |
 | Modules | `:- module(name, [exports])`, private predicates | Java/Go packages, MySQL schemas |
-| DCGs | grammar rules `-->` for parsing text and lists | parser combinators, regex with structure |
 | CLP(FD) | constraints over integers, `#=`, `label/1` (glimpsed in 07 and 15) | a constraint solver, OR-tools |
+| Grammars over characters | `library(dcg/basics)`, parsing CSV or JSON with DCGs (lesson 20 parses words) | a lexer, `pyparsing` |
 | Dicts | `_{name: rosie, age: 70}` | JSON objects, Python dicts |
 | Advanced tabling | well-founded negation, answer subsumption | Datalog engines |
 | Shortest paths at scale | Dijkstra, A* instead of enumerating every route (lesson 16) | graph algorithms |

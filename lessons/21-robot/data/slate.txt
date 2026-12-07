@@ -1,0 +1,11 @@
+Forward 3 steps
+turn LEFT
+report
+
+dance a jig
+turn round
+back 2 steps
+goto 2 north 3 east
+face south
+stop
+forward 9 steps

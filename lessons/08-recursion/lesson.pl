@@ -150,3 +150,42 @@ countdown(N) :-
     format("~d~n", [N]),
     N1 is N - 1,
     countdown(N1).
+
+
+/* ---------------------------------------------------------------------
+   Mutual (indirect) recursion
+   --------------------------------------------------------------------- */
+
+%!  is_even(+N) is semidet.
+%!  is_odd(+N) is semidet.
+%
+%   Two rules that call each other.  Only is_even/1 needs a base case:
+%   every call, to either rule, is one step closer to 0.
+
+is_even(0).
+is_even(N) :-
+    N > 0,
+    M is N - 1,
+    is_odd(M).
+
+is_odd(N) :-
+    N > 0,
+    M is N - 1,
+    is_even(M).
+
+%!  odd_generation(?Ancestor, ?Descendant) is nondet.
+%!  even_generation(?Ancestor, ?Descendant) is nondet.
+%
+%   Descendant is an odd (1, 3, ...) or even (2, 4, ...) number of
+%   generations below Ancestor.  The rule you are in remembers the
+%   parity, so no counter is needed.
+
+odd_generation(Ancestor, Descendant) :-
+    parent(Ancestor, Descendant).
+odd_generation(Ancestor, Descendant) :-
+    parent(Ancestor, Middle),
+    even_generation(Middle, Descendant).
+
+even_generation(Ancestor, Descendant) :-
+    parent(Ancestor, Middle),
+    odd_generation(Middle, Descendant).

@@ -1,6 +1,6 @@
 # Lesson 01 — Facts: the knowledge base
 
-> **Part I · The relational core** — lesson 1 of 16
+> **Part I · The relational core** — lesson 1 of 22
 > **SQL you already know:** `CREATE TABLE`, `INSERT`, a database dump
 > **You will learn:** what a fact is, how a Prolog program stores data, the four kinds of
 > term, how to load a file and ask your first yes/no question.

@@ -1,6 +1,6 @@
 # Lesson 13 — Changing the database (≈ INSERT / UPDATE / DELETE)
 
-> **Part III · Working with knowledge** — lesson 13 of 16
+> **Part III · Working with knowledge** — lesson 13 of 22
 > **SQL you already know:** `INSERT`, `UPDATE`, `DELETE`, `BEGIN … COMMIT / ROLLBACK`,
 > `PRIMARY KEY`, `FOREIGN KEY`, `ON DELETE CASCADE`
 > **From Java / JS / Go / Python:** a module-level `dict` you mutate, modifying a list while you loop

@@ -1,0 +1,17 @@
+% Mr. Owl's first draft of a bear quiz.  It has two mistakes on purpose:
+% the checks in section 5 of README.md find them.
+
+'The bear quiz (draft)'.
+
+'Who is Teddy''s papa?'.
+    bruno. 10.   end.
+
+'Do bears like honey?'.
+    yes. 10.   no. 0.   end.
+
+endquestions.
+
+0.  10. 'Keep trying!'.
+10. 20. 'Well done!'.
+
+endmarkscheme.

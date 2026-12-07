@@ -1,6 +1,6 @@
 # Lesson 07 — Arithmetic
 
-> **Part II · How Prolog thinks** — lesson 7 of 16
+> **Part II · How Prolog thinks** — lesson 7 of 22
 > **SQL you already know:** expressions in `SELECT` and `WHERE`, `DIV`, `MOD`, `ROUND`
 > **From Java / JS / Go / Python:** `eval` vs. an expression tree, `BigInteger` / Python `int`, `range()`
 > **You will learn:** why `X = 1+2` does *not* give 3, how `is/2` computes, the comparison

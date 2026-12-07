@@ -88,5 +88,30 @@ relative(Animal, Other) :-
     Animal \== Other.
 
 
+%   Exercise 8.7 -- three rules in a ring: each asks the one before it
+%   about the turn before.  Only bella_turn/1 has a base case, and every
+%   path through the ring reaches it, because N shrinks on every call.
+
+turn_of(N, bella) :- bella_turn(N).
+turn_of(N, benny) :- benny_turn(N).
+turn_of(N, coco)  :- coco_turn(N).
+
+bella_turn(0).
+bella_turn(N) :-
+    N > 0,
+    M is N - 1,
+    coco_turn(M).
+
+benny_turn(N) :-
+    N > 0,
+    M is N - 1,
+    bella_turn(M).
+
+coco_turn(N) :-
+    N > 0,
+    M is N - 1,
+    benny_turn(M).
+
+
 :- use_module(library(plunit)).   % must be loaded here, before the include
 :- include(tests).

@@ -1,6 +1,6 @@
 # Lesson 06 — How Prolog searches: backtracking
 
-> **Part II · How Prolog thinks** — lesson 6 of 16
+> **Part II · How Prolog thinks** — lesson 6 of 22
 > **SQL you already know:** `EXPLAIN`, join order, `STRAIGHT_JOIN`, a cursor
 > **From Java / JS / Go / Python:** nested `for` loops, generators and `yield`, `next()`
 > **You will learn:** the exact order in which Prolog tries things, what backtracking is, the

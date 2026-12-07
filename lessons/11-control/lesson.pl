@@ -88,6 +88,56 @@ max_buggy(_, Y, Y).
 
 
 /* ---------------------------------------------------------------------
+   Cut-fail: an exception to a general rule
+   --------------------------------------------------------------------- */
+
+%!  boat_rider_naive(+Name) is semidet.
+%
+%   Wrong on purpose: the failing first clause does not say "no", Prolog
+%   just goes on to the general rule, so  ?- boat_rider_naive(bruno).
+%   succeeds.
+
+boat_rider_naive(bruno) :- fail.
+boat_rider_naive(Name) :-
+    animal(Name, _, _, _).
+
+%!  boat_rider(+Name) is semidet.
+%
+%   Everyone may ride the pond boat except bruno, who is too heavy.
+%   Cut-fail makes the exception a real "no".  Only correct when Name is
+%   given:  ?- boat_rider(X).  has no answers at all.
+
+boat_rider(bruno) :- !, fail.
+boat_rider(Name) :-
+    animal(Name, _, _, _).
+
+%!  too_heavy(?Name)
+%
+%   The exceptions, kept as a table of their own.
+
+too_heavy(bruno).
+
+%!  boat_rider_safe(?Name) is nondet.
+%
+%   SELECT name FROM animals WHERE name NOT IN (SELECT name FROM too_heavy);
+%   Works in every direction, unlike boat_rider/1.
+
+boat_rider_safe(Name) :-
+    animal(Name, _, _, _),
+    \+ too_heavy(Name).
+
+%!  not_provable(:Goal) is semidet.
+%
+%   Negation as failure written with cut-fail: the same as \+ Goal.
+
+not_provable(Goal) :-
+    call(Goal),
+    !,
+    fail.
+not_provable(_).
+
+
+/* ---------------------------------------------------------------------
    Errors
    --------------------------------------------------------------------- */
 

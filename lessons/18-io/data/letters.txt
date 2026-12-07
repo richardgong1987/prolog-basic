@@ -1,0 +1,6 @@
+letter(coco,  rosie,     'Dear Granny, I can type my name now!').
+letter(benny, teddy,     'Race you to the old oak tomorrow?').
+letter(teddy, benny,     'Yes! Bring apples.').
+letter(bella, coco,      'Will you come to my tea party?').
+letter(bruno, 'Mr. Owl', 'Please keep a pot of honey for me.').
+letter(rosie, coco,      'Well done, little one. Love, Granny').

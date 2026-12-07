@@ -93,6 +93,21 @@ same_generation(_Animal, _Other) :- fail.      % TODO
 relative(_Animal, _Other) :- fail.             % TODO
 
 
+/*  Exercise 8.7 ★★  turn_of(+N, ?Who)
+
+    Bella, Benny and Coco take turns at hopscotch: turn 0 is Bella's,
+    turn 1 Benny's, turn 2 Coco's, turn 3 Bella's again, and so on.
+    Write three rules that call each other -- bella_turn/1, benny_turn/1
+    and coco_turn/1 -- the way is_even/1 and is_odd/1 do in lesson.pl
+    (README section 9), without using mod.  Then turn_of/2 asks them.
+
+        ?- turn_of(4, Who).               Who = benny.
+        ?- turn_of(N, coco).              (N must be given; may throw)
+*/
+
+turn_of(_N, _Who) :- fail.                     % TODO
+
+
 % ---- tests: do not edit below this line ----------------------------------
 :- use_module(library(plunit)).   % must be loaded here, before the include
 :- include(tests).

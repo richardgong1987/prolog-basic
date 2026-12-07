@@ -1,6 +1,6 @@
 # Lesson 12 — Collecting answers (≈ GROUP BY)
 
-> **Part III · Working with knowledge** — lesson 12 of 16
+> **Part III · Working with knowledge** — lesson 12 of 22
 > **SQL you already know:** `COUNT`, `SUM`, `MAX`, `AVG`, `GROUP BY`, `HAVING`, `DISTINCT`,
 > `ORDER BY`, `LIMIT`, `OFFSET`, `GROUP_CONCAT`
 > **From Java / JS / Go / Python:** list comprehensions, `collections.Counter`, `itertools.groupby`,

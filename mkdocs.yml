@@ -88,3 +88,10 @@ nav:
   - "Part IV · Put it all together":
       - "15 · Capstone: a logic puzzle": lessons/15-puzzle/README.md
       - "16 · Capstone: finding routes": lessons/16-routes/README.md
+  - "Part V · Talking to the world":
+      - "17 · Operators: your own syntax": lessons/17-operators/README.md
+      - "18 · Input and output": lessons/18-io/README.md
+      - "19 · Loops: repeat, fail and menus": lessons/19-loops/README.md
+      - "20 · Grammar rules (DCG)": lessons/20-grammars/README.md
+      - "21 · Capstone: a robot": lessons/21-robot/README.md
+      - "22 · Capstone: a quiz shell": lessons/22-quiz-shell/README.md
