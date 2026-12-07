@@ -53,7 +53,7 @@ They also number the four steps along the arrows:
 The rules are in [`lesson.pl`](lesson.pl). Load them with:
 
 ```console
-$ swipl lessons/22-quiz-shell/lesson.pl
+swipl lessons/22-quiz-shell/lesson.pl
 ```
 
 ---

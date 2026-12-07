@@ -26,7 +26,7 @@ Everything in this lesson is about **text**: building it, taking it apart, and p
 The rules are in [`lesson.pl`](lesson.pl). Load them with:
 
 ```console
-$ swipl lessons/14-text/lesson.pl
+swipl lessons/14-text/lesson.pl
 ```
 
 ---

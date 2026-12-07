@@ -30,7 +30,7 @@ aggregate functions and `GROUP BY` do this. In Prolog, a handful of built-in pre
 The rules are in [`lesson.pl`](lesson.pl), and the SQL twins are in [`queries.sql`](queries.sql).
 
 ```console
-$ swipl lessons/12-aggregation/lesson.pl
+swipl lessons/12-aggregation/lesson.pl
 ```
 
 ---

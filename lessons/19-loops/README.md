@@ -54,7 +54,7 @@ sold(teddy, cookie).
 ```
 
 ```console
-$ swipl lessons/19-loops/lesson.pl
+swipl lessons/19-loops/lesson.pl
 ```
 
 ---

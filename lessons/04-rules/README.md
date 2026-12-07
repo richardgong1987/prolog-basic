@@ -19,7 +19,7 @@ In MySQL that is a **view**. In Prolog it is a **rule**. The rules for this less
 [`lesson.pl`](lesson.pl). Load them (the village comes with them):
 
 ```console
-$ swipl lessons/04-rules/lesson.pl
+swipl lessons/04-rules/lesson.pl
 ```
 
 ---

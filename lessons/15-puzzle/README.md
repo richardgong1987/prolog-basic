@@ -35,7 +35,7 @@ Who sat where, and who brought what? Try it on paper first. Then let Prolog do i
 ![The four-seat picnic puzzle before anyone sits down](images/picnic-logic-puzzle.webp)
 
 ```console
-$ swipl lessons/15-puzzle/lesson.pl
+swipl lessons/15-puzzle/lesson.pl
 ```
 
 ---

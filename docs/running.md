@@ -197,7 +197,7 @@ $ swipl -g "run_tests(lesson01_exercises)" -t halt lessons/01-facts/exercises.pl
 To play with your answers interactively, load the exercise file without `-g`:
 
 ```console
-$ swipl lessons/01-facts/exercises.pl
+swipl lessons/01-facts/exercises.pl
 ?- toy(bella, T).
 ```
 

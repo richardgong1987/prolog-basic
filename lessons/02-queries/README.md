@@ -38,7 +38,7 @@ photo(lily,  coco).
 Start Prolog with this lesson loaded (it loads the whole village too):
 
 ```console
-$ swipl lessons/02-queries/lesson.pl
+swipl lessons/02-queries/lesson.pl
 ```
 
 ---

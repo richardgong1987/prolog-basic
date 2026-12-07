@@ -31,7 +31,7 @@ This lesson is about **control**: choosing, stopping early, and complaining prop
 The rules are in [`lesson.pl`](lesson.pl):
 
 ```console
-$ swipl lessons/11-control/lesson.pl
+swipl lessons/11-control/lesson.pl
 ```
 
 ---

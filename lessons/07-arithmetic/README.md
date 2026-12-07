@@ -30,7 +30,7 @@ that *describes* a sum. You have to ask for the sum to be worked out.
 Load the lesson's rules:
 
 ```console
-$ swipl lessons/07-arithmetic/lesson.pl
+swipl lessons/07-arithmetic/lesson.pl
 ```
 
 ---

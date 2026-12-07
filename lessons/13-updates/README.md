@@ -32,7 +32,7 @@ examples below are **one continuous session**: each change stays until you quit.
 get the original village back.
 
 ```console
-$ swipl lessons/13-updates/lesson.pl
+swipl lessons/13-updates/lesson.pl
 ```
 
 ---

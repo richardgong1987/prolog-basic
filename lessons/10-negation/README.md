@@ -31,7 +31,7 @@ The rules of this lesson are in [`lesson.pl`](lesson.pl), and the SQL twins are 
 [`queries.sql`](queries.sql).
 
 ```console
-$ swipl lessons/10-negation/lesson.pl
+swipl lessons/10-negation/lesson.pl
 ```
 
 ---

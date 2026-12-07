@@ -43,7 +43,7 @@ The rules are in [`lesson.pl`](lesson.pl), and the sack of letters is
 names in this lesson work:
 
 ```console
-$ swipl lessons/18-io/lesson.pl
+swipl lessons/18-io/lesson.pl
 ```
 
 ---

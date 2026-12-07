@@ -28,7 +28,7 @@ twice and that you carry around as a whole. SQL has no comfortable home for that
 breaks first normal form). Prolog has one built in: the **list**.
 
 ```console
-$ swipl lessons/09-lists/lesson.pl
+swipl lessons/09-lists/lesson.pl
 ```
 
 `lesson.pl` stores the shopping lists in `shopping_list/2` and defines a few list rules by hand.

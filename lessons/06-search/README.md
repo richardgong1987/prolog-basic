@@ -29,7 +29,7 @@ everything, and **the plan is the order in which you wrote your code**.
 Load the lesson's rules (they also load the village):
 
 ```console
-$ swipl lessons/06-search/lesson.pl
+swipl lessons/06-search/lesson.pl
 ```
 
 ---

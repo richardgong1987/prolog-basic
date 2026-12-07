@@ -44,7 +44,7 @@ outside it.
 The rules are in [`lesson.pl`](lesson.pl). Load them with:
 
 ```console
-$ swipl lessons/17-operators/lesson.pl
+swipl lessons/17-operators/lesson.pl
 ```
 
 ---

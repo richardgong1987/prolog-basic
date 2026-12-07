@@ -29,7 +29,7 @@ Coco can follow two kinds of connection here. In the family album, she goes from
 ![Coco follows her family story and a secret goes around](images/coco-family-and-gossip.webp)
 
 ```console
-$ swipl lessons/08-recursion/lesson.pl
+swipl lessons/08-recursion/lesson.pl
 ```
 
 ---

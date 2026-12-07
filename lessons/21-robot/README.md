@@ -43,7 +43,7 @@ know? And how do we keep track of where he is?*
 Load the lesson's rules:
 
 ```console
-$ swipl lessons/21-robot/lesson.pl
+swipl lessons/21-robot/lesson.pl
 ```
 
 ---

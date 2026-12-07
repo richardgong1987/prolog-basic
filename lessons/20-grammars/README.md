@@ -39,7 +39,7 @@ and `teddy` are atoms from the knowledge base; Mr. Owl's grey italic tag means h
 Load the lesson's rules:
 
 ```console
-$ swipl lessons/20-grammars/lesson.pl
+swipl lessons/20-grammars/lesson.pl
 ```
 
 ---

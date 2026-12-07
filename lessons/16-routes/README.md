@@ -47,7 +47,7 @@ tiny **island** in the river. It is on the map, but no lane goes there, and nobo
 Benny's questions: *Can I get to Teddy's house? Which ways are there? Which way is quickest?*
 
 ```console
-$ swipl lessons/16-routes/lesson.pl
+swipl lessons/16-routes/lesson.pl
 ```
 
 ---

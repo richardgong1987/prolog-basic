@@ -40,7 +40,7 @@ Finding *“all December letters”* needs Prolog to look **inside** the date. T
 **unification**, is the engine under everything you've done so far. This lesson opens it up.
 
 ```console
-$ swipl lessons/05-unification/lesson.pl
+swipl lessons/05-unification/lesson.pl
 ```
 
 ---
